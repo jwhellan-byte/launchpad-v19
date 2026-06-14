@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Launchpad — The Kimberley School</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f0f4fa;--sf:#fff;--sf2:#e8eef8;--bd:#c8d6ec;--navy:#0d2a6e;--blue:#1a56c4;--blu2:#3b7de8;--grn:#1a9e5c;--amb:#d4820a;--red:#c0392b;--txt:#0f1d3a;--mut:#4a5f88;--dim:#8a9bbf;--r:12px;--rs:8px;--sh:0 2px 12px rgba(13,42,110,.10);}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;font-size:15px;line-height:1.6;-webkit-text-size-adjust:100%;}
+#app{display:flex;min-height:100vh;}
+#sidebar{width:225px;min-width:225px;background:var(--navy);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto;}
+.sb-logo{padding:18px 16px 14px;border-bottom:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;align-items:center;gap:6px;}
+.sb-crest{width:58px;height:auto;object-fit:contain;}
+.sb-crest-fb{width:54px;height:54px;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-weight:700;font-size:17px;color:#fff;}
+.sb-wm{width:108px;height:auto;object-fit:contain;filter:brightness(10);}
+.sb-app{font-family:"Syne",sans-serif;font-weight:800;font-size:16px;color:rgba(255,255,255,.9);}
+.nav-lbl{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.3);padding:13px 18px 4px;}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 18px;cursor:pointer;color:rgba(255,255,255,.6);font-size:14px;font-weight:500;border-left:3px solid transparent;transition:all .15s;-webkit-user-select:none;user-select:none;}
+.nav-item:hover,.nav-item:active{color:#fff;background:rgba(255,255,255,.07);}
+.nav-item.active{color:#fff;background:rgba(255,255,255,.12);border-left-color:#5b9cf6;}
+.sb-foot{margin-top:auto;padding:12px 14px 16px;border-top:1px solid rgba(255,255,255,.1);}
+.sb-ts{font-size:11px;color:rgba(255,255,255,.4);text-align:center;margin-bottom:6px;min-height:14px;transition:color .3s;}
+.sb-save{width:100%;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:var(--rs);padding:9px;font-family:"DM Sans",sans-serif;font-weight:600;font-size:13px;cursor:pointer;margin-bottom:7px;transition:background .15s;-webkit-appearance:none;}
+.sb-save:hover{background:rgba(255,255,255,.25);}
+.sb-load{display:block;width:100%;text-align:center;color:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.15);border-radius:var(--rs);padding:8px;font-size:12px;cursor:pointer;transition:all .15s;}
+.sb-load:hover{color:rgba(255,255,255,.8);}
+#mob-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--navy);z-index:50;border-top:1px solid rgba(255,255,255,.15);padding-bottom:env(safe-area-inset-bottom);}
+.mob-nav-wrap{position:relative;}
+.mob-nav-fade{position:absolute;right:0;top:0;bottom:0;width:52px;background:linear-gradient(to right,rgba(13,42,110,0),rgba(13,42,110,.96));pointer-events:none;transition:opacity .3s;z-index:2;}
+.mob-nav-chev{position:absolute;right:8px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.85);font-size:20px;pointer-events:none;transition:opacity .3s;z-index:3;line-height:1;}
+.mob-inner{display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.mob-inner::-webkit-scrollbar{display:none;}
+.mob-ni{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 13px 11px;cursor:pointer;color:rgba(255,255,255,.5);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;border-top:2px solid transparent;transition:all .15s;white-space:nowrap;touch-action:manipulation;}
+.mob-ni.active,.mob-ni:active{color:#fff;border-top-color:#5b9cf6;}
+.mob-ni .mni{font-size:18px;line-height:1;}
+#main{flex:1;padding:28px 32px;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+.page{display:none;max-width:860px;animation:fi .2s ease;}
+.page.active{display:block;}
+@keyframes fi{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+.ph{margin-bottom:22px;}
+.pt{font-family:"Syne",sans-serif;font-weight:800;font-size:24px;color:var(--navy);margin-bottom:3px;}
+.ps{color:var(--mut);font-size:14px;}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:18px;margin-bottom:14px;box-shadow:var(--sh);}
+.ct{font-family:"Syne",sans-serif;font-weight:700;font-size:14px;color:var(--navy);margin-bottom:12px;display:flex;align-items:center;gap:7px;}
+label{font-size:13px;color:var(--mut);display:block;margin-bottom:5px;font-weight:500;}
+input[type=text],input[type=date],input[type=number],select,textarea{width:100%;background:var(--sf2);border:1px solid var(--bd);border-radius:var(--rs);color:var(--txt);font-family:"DM Sans",sans-serif;font-size:16px;padding:9px 12px;outline:none;transition:border-color .15s;-webkit-appearance:none;appearance:none;}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%234a5f88' d='M6 8L0 0h12z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);background:#fff;}
+textarea{resize:vertical;min-height:78px;font-size:15px;}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.fg{margin-bottom:12px;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 18px;border-radius:var(--rs);font-family:"DM Sans",sans-serif;font-weight:600;font-size:14px;cursor:pointer;border:none;transition:all .15s;-webkit-appearance:none;touch-action:manipulation;}
+.btn-p{background:var(--blue);color:#fff;}
+.btn-p:hover,.btn-p:active{background:var(--blu2);}
+.btn-s{background:var(--sf2);color:var(--txt);border:1px solid var(--bd);}
+.btn-s:hover,.btn-s:active{border-color:var(--blue);color:var(--blue);}
+.pw{margin-bottom:12px;}
+.pl{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-bottom:5px;}
+.pb{height:9px;background:var(--sf2);border-radius:99px;overflow:hidden;border:1px solid var(--bd);}
+.pf{height:100%;border-radius:99px;transition:width .7s ease;}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px;}
+.sc{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:14px 10px;text-align:center;box-shadow:var(--sh);}
+.sn{font-family:"Syne",sans-serif;font-weight:800;font-size:28px;line-height:1;margin-bottom:3px;}
+.sl{font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.7px;}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:600;}
+.t-sport{background:rgba(230,160,32,.12);color:#a06010;}
+.t-arts{background:rgba(180,60,180,.10);color:#7a30a0;}
+.t-academic{background:rgba(26,86,196,.12);color:var(--blue);}
+.t-community{background:rgba(26,158,92,.12);color:#187a48;}
+.t-work{background:rgba(200,100,20,.12);color:#a05010;}
+.t-careers{background:rgba(26,158,92,.12);color:#187a48;}
+.t-other{background:rgba(100,120,160,.12);color:#506080;}
+.t-skill{background:rgba(26,86,196,.08);color:var(--blue);border:1px solid rgba(26,86,196,.2);}
+.ai{background:var(--sf2);border:1px solid var(--bd);border-radius:var(--rs);padding:12px 14px;margin-bottom:9px;display:flex;gap:11px;align-items:flex-start;transition:border-color .15s;}
+.ai:hover{border-color:var(--blue);}
+.ai.done{opacity:.55;}
+.ai.done .at{text-decoration:line-through;}
+.ck{width:24px;height:24px;border-radius:50%;border:2px solid var(--bd);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;transition:all .15s;font-size:13px;color:#fff;touch-action:manipulation;}
+.ck:hover,.ck:active{border-color:var(--grn);}
+.ck.chk{background:var(--grn);border-color:var(--grn);}
+.ab{flex:1;min-width:0;}
+.at{font-weight:600;font-size:14px;margin-bottom:2px;}
+.ad{font-size:13px;color:var(--mut);margin-top:3px;}
+.am{font-size:12px;color:var(--mut);display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:7px;}
+.adel{color:var(--dim);cursor:pointer;font-size:20px;padding:2px 6px;flex-shrink:0;touch-action:manipulation;}
+.adel:hover,.adel:active{color:var(--red);}
+.sg{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px;}
+.chip{padding:6px 13px;border-radius:99px;font-size:13px;font-weight:600;border:1px solid var(--bd);cursor:pointer;transition:all .15s;color:var(--mut);background:var(--sf2);touch-action:manipulation;}
+.chip.sel{background:rgba(26,86,196,.12);border-color:var(--blue);color:var(--blue);}
+.mi{background:var(--sf2);border:1px solid var(--bd);border-radius:var(--rs);padding:10px 13px;margin-bottom:8px;display:flex;align-items:center;gap:10px;}
+.mi.done .mt{text-decoration:line-through;opacity:.55;}
+.mck{width:22px;height:22px;border-radius:50%;border:2px solid var(--bd);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s;font-size:12px;color:#fff;touch-action:manipulation;}
+.mck:hover,.mck:active{border-color:var(--grn);}
+.mck.chk{background:var(--grn);border-color:var(--grn);}
+.mt{flex:1;font-size:14px;display:flex;align-items:center;flex-wrap:wrap;gap:4px;}
+.md{font-size:11px;color:var(--dim);flex-shrink:0;}
+.mdel{color:var(--dim);cursor:pointer;font-size:18px;padding:0 4px;flex-shrink:0;touch-action:manipulation;}
+.mdel:hover,.mdel:active{color:var(--red);}
+.di{background:var(--sf2);border:1px solid var(--bd);border-radius:var(--rs);padding:10px 14px;margin-bottom:8px;display:flex;align-items:center;gap:11px;}
+.di.done{opacity:.5;}
+.di.done .dt{text-decoration:line-through;}
+.di.urgent{border-left:3px solid var(--red);}
+.di.soon{border-left:3px solid var(--amb);}
+.di.ok{border-left:3px solid var(--grn);}
+.dday{font-family:"Syne",sans-serif;font-weight:800;font-size:21px;line-height:1;min-width:28px;text-align:center;}
+.dmon{font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:1px;text-align:center;}
+.db{flex:1;}
+.dt{font-weight:600;font-size:14px;}
+.ds{font-size:12px;color:var(--mut);margin-top:1px;}
+.dbadge{font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap;}
+.da{cursor:pointer;font-size:15px;color:var(--dim);padding:3px 5px;touch-action:manipulation;}
+.da:hover,.da:active{color:var(--blue);}
+.subj-hdr{display:grid;grid-template-columns:1fr 140px 150px 30px;gap:8px;padding:0 0 7px;border-bottom:2px solid var(--bd);margin-bottom:2px;}
+.subj-hdr span{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);}
+.subj-row{display:grid;grid-template-columns:1fr 140px 150px 30px;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--bd);}
+.subj-row:last-child{border-bottom:none;}
+.subj-del{cursor:pointer;color:var(--dim);text-align:center;font-size:20px;touch-action:manipulation;}
+.subj-del:hover,.subj-del:active{color:var(--red);}
+details{margin-bottom:14px;}
+details>summary{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:13px 16px;cursor:pointer;font-family:"Syne",sans-serif;font-weight:700;font-size:14px;color:var(--navy);list-style:none;box-shadow:var(--sh);display:flex;align-items:center;gap:8px;-webkit-user-select:none;user-select:none;transition:background .15s;}
+details>summary::-webkit-details-marker{display:none;}
+details>summary::after{content:"▸";margin-left:auto;color:var(--dim);transition:transform .2s;}
+details[open]>summary::after{transform:rotate(90deg);}
+details[open]>summary{border-radius:var(--r) var(--r) 0 0;border-bottom:none;background:var(--sf2);}
+.det-body{background:var(--sf);border:1px solid var(--bd);border-top:none;border-radius:0 0 var(--r) var(--r);padding:16px;}
+.tier{border-radius:var(--rs);padding:12px 14px;margin-bottom:9px;border-left:4px solid;display:flex;align-items:flex-start;gap:11px;}
+.tier-a{background:rgba(26,158,92,.07);border-color:var(--grn);}
+.tier-b{background:rgba(212,130,10,.07);border-color:var(--amb);}
+.tier-c{background:rgba(26,86,196,.07);border-color:var(--blue);}
+.tier-d{background:rgba(13,42,110,.07);border-color:var(--navy);}
+.ticon{font-size:18px;flex-shrink:0;margin-top:2px;}
+.ttitle{font-family:"Syne",sans-serif;font-weight:700;font-size:13px;margin-bottom:3px;}
+.tdesc{font-size:13px;color:var(--mut);line-height:1.5;}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;}
+.pc{background:var(--sf2);border:1px solid var(--bd);border-radius:var(--r);padding:15px;cursor:pointer;transition:all .15s;text-decoration:none;display:block;}
+.pc:hover,.pc:active{border-color:var(--blue);transform:translateY(-2px);box-shadow:var(--sh);}
+.picon{font-size:24px;margin-bottom:7px;}
+.ptitle{font-family:"Syne",sans-serif;font-weight:700;font-size:13px;margin-bottom:3px;color:var(--navy);}
+.pdesc{font-size:12px;color:var(--mut);line-height:1.5;}
+.ra{background:rgba(13,42,110,.04);border:1px solid rgba(13,42,110,.15);border-radius:var(--rs);padding:12px 15px;margin-bottom:9px;}
+.rat{font-weight:700;font-size:13px;color:var(--navy);margin-bottom:4px;}
+.rad{font-size:13px;color:var(--mut);line-height:1.5;}
+.cr{background:linear-gradient(135deg,rgba(26,86,196,.06),rgba(13,42,110,.04));border:2px solid var(--blue);border-radius:var(--r);padding:18px;margin-top:14px;display:none;}
+.cr.show{display:block;animation:fi .3s ease;}
+.cr-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.cr-icon{font-size:32px;}
+.cr-title{font-family:"Syne",sans-serif;font-weight:800;font-size:17px;color:var(--navy);}
+.cr-row{display:flex;gap:10px;margin-bottom:10px;align-items:flex-start;}
+.cr-lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);min-width:100px;padding-top:2px;flex-shrink:0;}
+.cr-val{font-size:14px;color:var(--txt);line-height:1.5;flex:1;}
+.cr-det{background:var(--navy);color:#fff;border-radius:var(--rs);padding:12px 15px;margin-top:10px;font-size:13px;line-height:1.6;}
+.tl-wrap{position:relative;padding-left:24px;}
+.tl-line{position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--bd);}
+.tl-item{position:relative;margin-bottom:14px;}
+.tl-dot{position:absolute;left:-24px;top:6px;width:14px;height:14px;border-radius:50%;border:2px solid var(--blue);background:var(--sf);z-index:1;}
+.tl-dot.past{background:var(--dim);border-color:var(--dim);}
+.tl-dot.now{background:var(--blue);border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,86,196,.2);}
+.tl-dot.soon{background:var(--amb);border-color:var(--amb);}
+.tl-con{background:var(--sf2);border:1px solid var(--bd);border-radius:var(--rs);padding:10px 13px;}
+.tl-con.now-i{border-color:var(--blue);background:rgba(26,86,196,.05);}
+.tl-ttl{font-weight:600;font-size:14px;}
+.tl-meta{font-size:12px;color:var(--mut);margin-top:3px;}
+.tl-del{float:right;cursor:pointer;color:var(--dim);font-size:18px;margin-top:-1px;touch-action:manipulation;}
+.tl-del:hover,.tl-del:active{color:var(--red);}
+#goals-txt{width:100%;min-height:120px;background:var(--sf2);border:1px solid var(--bd);border-radius:var(--rs);padding:12px;font-family:"DM Sans",sans-serif;font-size:15px;color:var(--txt);resize:vertical;outline:none;line-height:1.7;}
+#goals-txt:focus{border-color:var(--blue);background:#fff;}
+.mh-card{background:linear-gradient(135deg,rgba(26,158,92,.06),rgba(26,86,196,.04));border:1px solid rgba(26,158,92,.25);border-radius:var(--r);padding:16px;margin-bottom:14px;}
+.mh-title{font-family:"Syne",sans-serif;font-weight:700;font-size:15px;color:var(--grn);margin-bottom:8px;}
+.mh-links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
+.mh-link{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rs);padding:12px;text-decoration:none;display:block;transition:all .15s;}
+.mh-link:hover,.mh-link:active{border-color:var(--grn);}
+.mh-lname{font-weight:700;font-size:13px;color:var(--navy);margin-bottom:2px;}
+.mh-ldesc{font-size:12px;color:var(--mut);line-height:1.4;}
+#stmt-out{background:var(--sf2);border:1px solid var(--bd);border-radius:var(--rs);padding:15px;font-size:14px;line-height:1.8;color:var(--txt);min-height:110px;white-space:pre-wrap;}
+.qual-btn{padding:8px 16px;border-radius:99px;font-family:"DM Sans",sans-serif;font-size:13px;font-weight:600;cursor:pointer;border:1px solid var(--bd);background:var(--sf2);color:var(--mut);transition:all .15s;-webkit-appearance:none;touch-action:manipulation;}
+.qual-btn:hover,.qual-btn:active{border-color:var(--blue);color:var(--blue);}
+.qual-btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+#welcome{position:fixed;inset:0;background:var(--navy);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px;overflow-y:auto;}
+.wb{background:#fff;border-radius:20px;padding:34px 30px;max-width:440px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3);margin:auto;}
+.w-crest{width:68px;height:auto;margin:0 auto 8px;display:block;}
+.w-wm{width:128px;height:auto;margin:0 auto 6px;display:block;}
+.w-crest-fb{width:70px;height:70px;background:var(--navy);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-family:Georgia,serif;font-weight:700;font-size:23px;color:#fff;}
+.w-app{font-family:"Syne",sans-serif;font-weight:800;font-size:28px;color:var(--blue);margin-bottom:3px;}
+.w-tag{color:var(--mut);font-size:14px;margin-bottom:10px;}
+.w-badge{display:inline-block;background:rgba(26,86,196,.1);color:var(--blue);font-size:12px;font-weight:700;padding:4px 14px;border-radius:99px;margin-bottom:20px;letter-spacing:.5px;}
+.wf{text-align:left;margin-bottom:12px;}
+.w-btn{width:100%;background:var(--blue);color:#fff;border:none;border-radius:var(--rs);padding:13px;font-family:"DM Sans",sans-serif;font-weight:700;font-size:16px;cursor:pointer;margin-bottom:12px;transition:background .15s;-webkit-appearance:none;touch-action:manipulation;}
+.w-btn:hover,.w-btn:active{background:var(--blu2);}
+.w-or{color:var(--dim);font-size:12px;margin:6px 0 10px;}
+.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.empty{text-align:center;color:var(--dim);padding:26px 14px;font-size:14px;}
+.ei{font-size:30px;margin-bottom:8px;}
+.copy-btn{background:transparent;border:1px solid var(--bd);color:var(--mut);border-radius:var(--rs);padding:6px 12px;font-size:13px;cursor:pointer;font-family:"DM Sans",sans-serif;transition:all .15s;touch-action:manipulation;}
+.copy-btn:hover,.copy-btn:active{border-color:var(--blue);color:var(--blue);}
+#toast{position:fixed;bottom:80px;right:16px;background:var(--navy);color:#fff;padding:10px 18px;border-radius:var(--rs);font-weight:600;font-size:13px;opacity:0;transform:translateY(6px);transition:all .25s;z-index:999;pointer-events:none;box-shadow:0 4px 20px rgba(13,42,110,.3);max-width:280px;}
+#toast.show{opacity:1;transform:translateY(0);}
+.confetti-piece{position:fixed;width:10px;height:10px;border-radius:2px;animation:fall 1.2s ease-in forwards;pointer-events:none;z-index:9999;}
+@keyframes fall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}
+@media(min-width:701px){#mob-nav{display:none;}#main{padding:28px 36px;}}
+@media(max-width:700px){
+  #sidebar{display:none;}#mob-nav{display:block;}#app{flex-direction:column;}
+  #main{flex:1;padding:16px 14px 88px;}
+  .stats{grid-template-columns:1fr 1fr;}.pgrid{grid-template-columns:1fr;}
+  .fr{grid-template-columns:1fr;}
+  .subj-row,.subj-hdr{grid-template-columns:1fr 32px;}
+  .subj-hdr span:nth-child(2),.subj-hdr span:nth-child(3),.subj-row>div:nth-child(2),.subj-row>div:nth-child(3){display:none;}
+  .mh-links{grid-template-columns:1fr;}
+  .cr-row{flex-direction:column;gap:2px;}.cr-lbl{min-width:unset;}
+  #toast{bottom:88px;right:10px;left:10px;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- WELCOME -->
+<div id="welcome">
+  <div class="wb">
+    <img class="w-crest" src="ks_crest.png" alt="KS" onerror="this.style.display='none';document.getElementById('wfb').style.display='flex'">
+    <div class="w-crest-fb" id="wfb" style="display:none">KS</div>
+    <img class="w-wm" src="ks_wordmark.png" alt="The Kimberley School" onerror="this.style.display='none'">
+    <div class="w-app">Launchpad</div>
+    <div class="w-tag">Your achievements. Your goals. Your future.</div>
+    <div class="w-badge">Year 10 &amp; 11</div>
+    <div class="wf"><label>Your first name</label><input type="text" id="w-name" placeholder="e.g. Jamie" maxlength="30" autocomplete="given-name"></div>
+    <button class="w-btn" onclick="startApp()">Let's go &rarr;</button>
+    <div class="w-or">&mdash; or load a previous save &mdash;</div>
+    <label for="load-w" style="display:block;border:1px solid var(--bd);border-radius:8px;padding:10px;font-size:14px;cursor:pointer;color:var(--mut);text-align:center;">&#128194; Load saved data</label>
+    <input type="file" id="load-w" accept=".json" style="display:none" onchange="loadFile(this,true)">
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" style="display:none">
+
+  <!-- SIDEBAR -->
+  <div id="sidebar">
+    <div class="sb-logo">
+      <img class="sb-crest" src="ks_crest.png" alt="KS" onerror="this.style.display='none';document.getElementById('sbfb').style.display='flex'">
+      <div class="sb-crest-fb" id="sbfb" style="display:none">KS</div>
+      <img class="sb-wm" src="ks_wordmark.png" alt="The Kimberley School" onerror="this.style.display='none'">
+      <div class="sb-app">Launchpad</div>
+    </div>
+    <div class="nav-lbl">Menu</div>
+    <div class="nav-item active" onclick="nav('dashboard')"    id="n-dashboard">    &#127968; Dashboard</div>
+    <div class="nav-item"        onclick="nav('moments')"      id="n-moments">      &#127881; My Wins</div>
+    <div class="nav-item"        onclick="nav('goals')"        id="n-goals">        &#127919; My Goals</div>
+    <div class="nav-item"        onclick="nav('achievements')" id="n-achievements"> &#11088; Achievements</div>
+    <div class="nav-item"        onclick="nav('dofe')"         id="n-dofe">         &#127956; Duke of Edinburgh</div>
+    <div class="nav-item"        onclick="nav('academic')"     id="n-academic">     &#128218; My Subjects</div>
+    <div class="nav-item"        onclick="nav('careers')"      id="n-careers">      &#128269; Career Explorer</div>
+    <div class="nav-item"        onclick="nav('timeline')"     id="n-timeline">     &#128336; My Timeline</div>
+    <div class="nav-item"        onclick="nav('pathways')"     id="n-pathways">     &#129517; Pathways</div>
+    <div class="nav-item"        onclick="nav('statement')"    id="n-statement">    &#9997;&#65039; Statement</div>
+    <div class="nav-item"        onclick="nav('wellbeing')"    id="n-wellbeing">    &#128149; Wellbeing</div>
+    <div class="sb-foot">
+      <div class="sb-ts" id="sb-ts"></div>
+      <button class="sb-save" onclick="saveFile()">&#128190; Save my data</button>
+      <label for="load-m" class="sb-load">&#128194; Load saved data</label>
+      <input type="file" id="load-m" accept=".json" style="display:none" onchange="loadFile(this,false)">
+    </div>
+  </div>
+
+  <!-- MOBILE NAV -->
+  <div id="mob-nav">
+    <div class="mob-nav-wrap">
+      <div class="mob-nav-fade" id="mob-fade"></div>
+      <div class="mob-nav-chev" id="mob-chev">&#8250;</div>
+      <div class="mob-inner" id="mob-inner">
+        <div class="mob-ni active" onclick="nav('dashboard')"    id="mn-dashboard">    <div class="mni">&#127968;</div>Home</div>
+        <div class="mob-ni"        onclick="nav('moments')"      id="mn-moments">      <div class="mni">&#127881;</div>Wins</div>
+        <div class="mob-ni"        onclick="nav('goals')"        id="mn-goals">        <div class="mni">&#127919;</div>Goals</div>
+        <div class="mob-ni"        onclick="nav('achievements')" id="mn-achievements"> <div class="mni">&#11088;</div>Achieve</div>
+        <div class="mob-ni"        onclick="nav('dofe')"         id="mn-dofe">         <div class="mni">&#127956;</div>DofE</div>
+        <div class="mob-ni"        onclick="nav('academic')"     id="mn-academic">     <div class="mni">&#128218;</div>Subjects</div>
+        <div class="mob-ni"        onclick="nav('careers')"      id="mn-careers">      <div class="mni">&#128269;</div>Careers</div>
+        <div class="mob-ni"        onclick="nav('timeline')"     id="mn-timeline">     <div class="mni">&#128336;</div>Timeline</div>
+        <div class="mob-ni"        onclick="nav('pathways')"     id="mn-pathways">     <div class="mni">&#129517;</div>Links</div>
+        <div class="mob-ni"        onclick="nav('statement')"    id="mn-statement">    <div class="mni">&#9997;&#65039;</div>Statement</div>
+        <div class="mob-ni"        onclick="nav('wellbeing')"    id="mn-wellbeing">    <div class="mni">&#128149;</div>Wellbeing</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="main">
+
+    <!-- DASHBOARD -->
+    <div class="page active" id="p-dashboard">
+      <div class="ph"><div class="pt" id="d-greet">Welcome &#128075;</div><div class="ps">Here's where things stand today.</div></div>
+      <div class="stats">
+        <div class="sc"><div class="sn" id="s-ach" style="color:var(--blue)">0</div><div class="sl">Achievements</div></div>
+        <div class="sc"><div class="sn" id="s-sk"  style="color:var(--navy)">0</div><div class="sl">Skills</div></div>
+        <div class="sc"><div class="sn" id="s-dl"  style="color:var(--amb)">0</div><div class="sl">Upcoming</div></div>
+        <div class="sc"><div class="sn" id="s-pct" style="color:var(--grn)">0%</div><div class="sl">Profile</div></div>
+      </div>
+      <div class="card"><div class="ct">&#128200; Profile completion</div><div id="d-bars"></div></div>
+      <div class="card" id="d-dl-card" style="display:none"><div class="ct">&#9200; Coming up next</div><div id="d-dl"></div></div>
+      <div class="card">
+        <div class="ct">&#127919; Why your grades matter</div>
+        <p style="font-size:13px;color:var(--mut);margin-bottom:14px;line-height:1.6">Whatever you end up doing, a strong academic foundation keeps your options open.</p>
+        <div class="tier tier-a"><div class="ticon">&#9989;</div><div><div class="ttitle" style="color:var(--grn)">Foundation &mdash; every door stays open</div><div class="tdesc">English Language and Maths at grade 4+. The baseline for almost every route after school.</div></div></div>
+        <div class="tier tier-b"><div class="ticon">&#128218;</div><div><div class="ttitle" style="color:var(--amb)">Solid &mdash; sixth form and college routes</div><div class="tdesc">Grade 6 in Maths and Science for Kimberley sixth form entry. Grade 4+ across most subjects opens college courses and Level 3 apprenticeships.</div></div></div>
+        <div class="tier tier-c"><div class="ticon">&#128640;</div><div><div class="ttitle" style="color:var(--blue)">Strong &mdash; competitive opportunities</div><div class="tdesc">Several subjects at grade 5+, broad spread. Opens competitive university courses and premium apprenticeship schemes.</div></div></div>
+        <div class="tier tier-d"><div class="ticon">&#11088;</div><div><div class="ttitle" style="color:var(--navy)">High-demand routes &mdash; worth knowing early</div><div class="tdesc">Medicine, Dentistry, Veterinary Science &mdash; specific A-levels, very high grades and work experience needed.</div></div></div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-s" onclick="nav('careers')" style="font-size:13px">&#128269; Explore careers &rarr;</button>
+          <a href="https://www.kimberleyschool.co.uk/sixthform" target="_blank" class="btn btn-s" style="font-size:13px;text-decoration:none">&#127891; Kimberley Sixth Form &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- MY WINS -->
+    <div class="page" id="p-moments">
+      <div class="ph"><div class="pt">&#127881; My Wins</div><div class="ps">Small victories count. Log anything that made you feel good &mdash; a good test score, a book finished, looking after a pet. Just for you.</div></div>
+      <div class="card">
+        <div style="display:flex;gap:10px;align-items:flex-end;">
+          <div style="flex:1"><label>What's your win today?</label><input type="text" id="mom-txt" placeholder="e.g. Looked after my dog all week, beat my personal best, made it to every cadet session..." maxlength="140"></div>
+          <button class="btn btn-p" onclick="addMoment()" style="margin-bottom:12px;white-space:nowrap">&#127881; Log it</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="sh"><div class="ct" style="margin-bottom:0">Your wins</div><div id="mom-streak" style="font-size:12px;color:var(--amb);font-weight:700"></div></div>
+        <p style="font-size:13px;color:var(--mut);margin-bottom:12px;line-height:1.6">Wins can be ongoing things you keep doing, or one-off moments. Tick them off when they're done, or just leave them as a record of what you've been up to.</p>
+        <div id="mom-list"></div>
+      </div>
+    </div>
+
+    <!-- MY GOALS -->
+    <div class="page" id="p-goals">
+      <div class="ph"><div class="pt">&#127919; My Goals</div><div class="ps">Write down what you want &mdash; short term, long term, anything. This is just for you and you can change it any time.</div></div>
+      <div class="card">
+        <div class="ct">&#128274; Private &mdash; only you can see this</div>
+        <p style="font-size:13px;color:var(--mut);margin-bottom:12px;line-height:1.6">Writing a goal down makes it more likely to happen. It doesn't have to be perfect &mdash; just honest.</p>
+        <textarea id="goals-txt" placeholder="What do I want? What am I working towards?&#10;&#10;Write anything here..." oninput="saveGoals()"></textarea>
+        <div style="margin-top:8px;font-size:12px;color:var(--dim)">Saved automatically &mdash; not included in shared summaries.</div>
+      </div>
+      <div class="card">
+        <div class="ct">&#128161; Some prompts if you're stuck</div>
+        <div style="font-size:13px;color:var(--mut);line-height:2.1">
+          &#8226; Where do I want to be in 5 years?<br>
+          &#8226; What kind of work would I actually enjoy?<br>
+          &#8226; What grade am I aiming for in my hardest subject?<br>
+          &#8226; What's one thing I want to try that I haven't yet?<br>
+          &#8226; Who do I admire and why?
+        </div>
+      </div>
+    </div>
+
+    <!-- ACHIEVEMENTS -->
+    <div class="page" id="p-achievements">
+      <div class="ph"><div class="pt">&#11088; Achievements</div><div class="ps">Log the things worth putting on an application &mdash; clubs, activities, awards, events, work experience.</div></div>
+      <details id="ach-det">
+        <summary>&#10133; Add an achievement</summary>
+        <div class="det-body">
+          <div class="fr">
+            <div class="fg"><label>Title</label><input type="text" id="a-title" placeholder="e.g. School football team"></div>
+            <div class="fg"><label>Category</label><select id="a-cat">
+              <option value="sport">Sport</option><option value="arts">Arts &amp; Performance</option>
+              <option value="academic">Academic</option><option value="community">Community &amp; Volunteering</option>
+              <option value="work">Work &amp; Employment</option><option value="careers">Careers Event</option>
+              <option value="other">Other</option>
+            </select></div>
+          </div>
+          <div class="fg"><label>Date / period</label><input type="text" id="a-date" placeholder="e.g. Sept 2024 &ndash; present"></div>
+          <div class="fg"><label>What did you do / achieve?</label><textarea id="a-desc" placeholder="Describe what you did and why it mattered..."></textarea></div>
+          <div class="fg"><label>Skills this shows</label>
+            <div class="sg" id="chips">
+              <div class="chip" data-s="Teamwork">Teamwork</div><div class="chip" data-s="Leadership">Leadership</div>
+              <div class="chip" data-s="Communication">Communication</div><div class="chip" data-s="Problem-solving">Problem-solving</div>
+              <div class="chip" data-s="Resilience">Resilience</div><div class="chip" data-s="Creativity">Creativity</div>
+              <div class="chip" data-s="Organisation">Organisation</div><div class="chip" data-s="Initiative">Initiative</div>
+              <div class="chip" data-s="Commitment">Commitment</div><div class="chip" data-s="Empathy">Empathy</div>
+              <div class="chip" data-s="Time management">Time management</div><div class="chip" data-s="Adaptability">Adaptability</div>
+            </div>
+          </div>
+          <button class="btn btn-p" onclick="addAch()">&#10133; Add achievement</button>
+        </div>
+      </details>
+      <div class="card">
+        <div class="sh">
+          <div class="ct" style="margin-bottom:0">Your achievements</div>
+          <select id="a-filter" style="width:auto;padding:7px 28px 7px 10px;font-size:13px" onchange="renderAch()">
+            <option value="">All</option><option value="sport">Sport</option><option value="arts">Arts</option>
+            <option value="academic">Academic</option><option value="community">Community</option>
+            <option value="work">Work</option><option value="careers">Careers</option><option value="other">Other</option>
+          </select>
+        </div>
+        <div id="ach-list"></div>
+      </div>
+    </div>
+
+    <!-- DOFE -->
+    <div class="page" id="p-dofe">
+      <div class="ph"><div class="pt">&#127956; Duke of Edinburgh</div><div class="ps">Track your DofE progress here. Completed sections count as real achievements for applications.</div></div>
+      <div class="card" style="background:rgba(26,86,196,.04);border-color:rgba(26,86,196,.2)">
+        <p style="font-size:13px;color:var(--mut);line-height:1.7">&#128218; <strong style="color:var(--navy)">About the award:</strong> The Duke of Edinburgh Award has three levels &mdash; Bronze, Silver and Gold. Each involves four sections: <strong>Volunteering</strong>, <strong>Physical</strong>, <strong>Skill</strong> and <strong>Expedition</strong>. Gold also includes a <strong>Residential</strong>. Complete each section for the required time, log your progress, and you have an award that stands out on any application.</p>
+      </div>
+      <div class="card">
+        <div class="ct">&#127942; My award level</div>
+        <div class="fr">
+          <div class="fg"><label>Award level</label>
+            <select id="dofe-level" onchange="saveDofE()">
+              <option value="">Not started yet</option>
+              <option value="bronze">&#129353; Bronze</option>
+              <option value="silver">&#129352; Silver</option>
+              <option value="gold">&#129351; Gold</option>
+            </select>
+          </div>
+          <div class="fg"><label>Overall status</label>
+            <select id="dofe-status" onchange="saveDofE()">
+              <option value="planning">Planning / not started</option>
+              <option value="inprogress">In progress</option>
+              <option value="complete">Completed &#10003;</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div id="dofe-sections"></div>
+      <div class="card">
+        <div class="ct">&#128221; Notes &amp; reflections</div>
+        <textarea id="dofe-notes" placeholder="e.g. For my Volunteering section I helped at the local food bank every Saturday for three months..." style="min-height:100px" oninput="saveDofE()"></textarea>
+      </div>
+      <div class="card">
+        <div class="ct">&#128279; Useful DofE links</div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <a href="https://www.dofe.org" target="_blank" style="font-size:14px;color:var(--blue);font-weight:600;text-decoration:none">&#127758; dofe.org &mdash; official DofE website</a>
+          <a href="https://www.dofe.org/do/activities/" target="_blank" style="font-size:14px;color:var(--blue);font-weight:600;text-decoration:none">&#128269; Activity ideas for each section</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACADEMIC -->
+    <div class="page" id="p-academic">
+      <div class="ph"><div class="pt">&#128218; My Subjects</div><div class="ps">Set your personal targets and track how confident you feel in each subject.</div></div>
+      <details id="subj-det">
+        <summary>&#10133; Add a subject</summary>
+        <div class="det-body">
+          <div class="fr">
+            <div class="fg"><label>Subject</label>
+              <select id="sj-name" onchange="toggleCustom()">
+                <option value="">&#8212; choose &#8212;</option>
+                <optgroup label="Core"><option>English Language</option><option>English Literature</option><option>Maths</option></optgroup>
+                <optgroup label="Sciences"><option>Biology</option><option>Chemistry</option><option>Physics</option><option>Combined Science</option></optgroup>
+                <optgroup label="Humanities"><option>Geography</option><option>History</option><option>Religious Studies</option></optgroup>
+                <optgroup label="Languages"><option>French</option><option>German</option><option>Spanish</option><option>Mandarin</option></optgroup>
+                <optgroup label="Creative &amp; Technical"><option>Art &amp; Design</option><option>Design Technology</option><option>Drama</option><option>Food Technology</option><option>Music</option><option>Photography</option><option>Textiles</option></optgroup>
+                <optgroup label="Computing &amp; Business"><option>Business Studies</option><option>Computer Science</option><option>Economics</option></optgroup>
+                <optgroup label="PE &amp; Health"><option>Physical Education</option><option>Health &amp; Social Care</option></optgroup>
+                <option value="__c">Other (type below)</option>
+              </select>
+            </div>
+            <div class="fg" id="custom-wrap" style="display:none"><label>Subject name</label><input type="text" id="sj-custom" placeholder="Type subject name"></div>
+          </div>
+          <div class="fr">
+            <div class="fg"><label>How am I finding it?</label>
+              <select id="sj-feel">
+                <option value="struggling">&#128543; Struggling</option>
+                <option value="getting-there">&#128578; Getting there</option>
+                <option value="confident" selected>&#128522; Confident</option>
+                <option value="excelling">&#127775; Excelling</option>
+              </select>
+            </div>
+            <div class="fg"><label>My target grade (1&ndash;9)</label><input type="number" id="sj-target" min="1" max="9" placeholder="e.g. 6"></div>
+          </div>
+          <button class="btn btn-p" onclick="addSubj()">&#10133; Add subject</button>
+        </div>
+      </details>
+      <div class="card">
+        <div class="ct">Your subjects</div>
+        <div class="subj-hdr"><span>Subject</span><span>How I'm finding it</span><span>My target grade</span><span></span></div>
+        <div id="subj-list"></div>
+      </div>
+      <details>
+        <summary>&#127919; What do the grades mean for my future?</summary>
+        <div class="det-body">
+          <div class="tier tier-a"><div class="ticon">&#9989;</div><div><div class="ttitle" style="color:var(--grn)">Foundation &mdash; every door</div><div class="tdesc">English Language and Maths at grade 4+.</div></div></div>
+          <div class="tier tier-b"><div class="ticon">&#128218;</div><div><div class="ttitle" style="color:var(--amb)">Solid &mdash; sixth form &amp; college</div><div class="tdesc">Grade 6 in Maths and Science for Kimberley sixth form. Grade 4+ across most subjects for college and Level 3 apprenticeships.</div></div></div>
+          <div class="tier tier-c"><div class="ticon">&#128640;</div><div><div class="ttitle" style="color:var(--blue)">Strong &mdash; competitive</div><div class="tdesc">Grade 5+ across several subjects opens competitive universities and premium apprenticeships.</div></div></div>
+          <div class="tier tier-d"><div class="ticon">&#11088;</div><div><div class="ttitle" style="color:var(--navy)">High-demand routes</div><div class="tdesc">Medicine, Dentistry, Vet Science &mdash; specific A-levels and very high grades needed.</div></div></div>
+        </div>
+      </details>
+    </div>
+
+    <!-- CAREER EXPLORER -->
+    <div class="page" id="p-careers">
+      <div class="ph"><div class="pt">&#128269; Career Explorer</div><div class="ps">Type a career you're curious about. It's fine if you're not sure &mdash; just try something.</div></div>
+      <div class="card">
+        <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;">
+          <div style="flex:1;min-width:180px"><label>Type a career or interest</label><input type="text" id="career-input" placeholder="e.g. teacher, engineer, not sure..." onkeydown="if(event.key==='Enter')lookupCareer()"></div>
+          <button class="btn btn-p" onclick="lookupCareer()" style="margin-bottom:12px">Search &rarr;</button>
+        </div>
+        <div style="margin-top:2px;font-size:12px;color:var(--dim);line-height:2">Or pick an area: <span id="cluster-btns"></span></div>
+        <div class="cr" id="career-result"></div>
+      </div>
+      <div class="card">
+        <div class="ct">&#9888;&#65039; Routes where early awareness matters</div>
+        <p style="font-size:13px;color:var(--mut);margin-bottom:12px">These paths have specific requirements &mdash; worth knowing early.</p>
+        <div class="ra"><div class="rat">&#129658; Medicine &amp; Dentistry</div><div class="rad">Chemistry A-level usually required (often Biology too), very high grades, healthcare work experience, and the UCAT test. Understanding this by Year 10 is a real advantage.</div></div>
+        <div class="ra"><div class="rat">&#9878;&#65039; Law</div><div class="rad">No specific A-levels required, but strong essay subjects help. Work experience and a sharp personal statement matter more than many expect.</div></div>
+        <div class="ra"><div class="rat">&#128062; Veterinary Science</div><div class="rad">Among the most competitive courses in the UK. Biology and Chemistry A-levels typical, plus significant hands-on animal experience.</div></div>
+        <div class="ra"><div class="rat">&#127917; Performing Arts &amp; Music</div><div class="rad">Specialist conservatoires use auditions, not grades. Can be as early as January for September entry. Build your portfolio now.</div></div>
+        <div class="ra"><div class="rat">&#9992;&#65039; Armed Forces &amp; Pilot Training</div><div class="rad">Officer routes typically need A-levels. Maths and Physics useful for aviation. Direct entry routes from age 16.</div></div>
+        <div class="ra"><div class="rat">&#127981; Oxford &amp; Cambridge (Oxbridge)</div><div class="rad">The UCAS deadline is mid-October &mdash; roughly three months earlier than for most universities &mdash; so planning ahead is essential. Most courses also include admissions tests and a formal interview. Consistently high grades across all subjects are expected. Worth having a conversation with a teacher by the end of Year 10.</div></div>
+      </div>
+    </div>
+
+    <!-- TIMELINE -->
+    <div class="page" id="p-timeline">
+      <div class="ph"><div class="pt">&#128336; My Timeline</div><div class="ps">Build your map of the year ahead. Add mock exams, open days, holidays, deadlines &mdash; anything that matters.</div></div>
+      <div class="card" style="background:rgba(26,86,196,.04);border-color:rgba(26,86,196,.2)">
+        <div class="ct" style="margin-bottom:10px">&#128161; Things worth adding</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;font-size:13px;color:var(--mut);line-height:2">
+          <div>&#128221; Mock exam windows</div><div>&#127891; College / sixth form open days</div>
+          <div>&#128197; Application deadlines</div><div>&#9208;&#65039; Study leave start</div>
+          <div>&#128218; GCSE exam dates</div><div>&#127956; DofE expedition dates</div>
+          <div>&#127775; Results day</div><div>&#128172; Careers interviews</div>
+          <div>&#127968; School holidays</div><div>&#9989; Personal targets</div>
+        </div>
+        <p style="font-size:13px;color:var(--mut);margin-top:12px;line-height:1.6;border-top:1px solid var(--bd);padding-top:10px">&#128161; <strong style="color:var(--navy)">Tip:</strong> Add your mock dates first, then work backwards &mdash; when do you need to start revising to feel ready?</p>
+      </div>
+      <details id="tl-det">
+        <summary>&#10133; Add an event</summary>
+        <div class="det-body">
+          <div class="fr">
+            <div class="fg"><label>Event name</label><input type="text" id="tl-title" placeholder="e.g. Mock exams week"></div>
+            <div class="fg"><label>Type</label>
+              <select id="tl-type">
+                <option value="exam">Exam / Mock</option><option value="holiday">Holiday / break</option>
+                <option value="careers">Careers event / open day</option><option value="application">Application deadline</option>
+                <option value="personal">Personal milestone</option><option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="fr">
+            <div class="fg"><label>Date</label><input type="date" id="tl-date"></div>
+            <div class="fg"><label>Notes (optional)</label><input type="text" id="tl-notes" placeholder="e.g. Hall B, bring ID"></div>
+          </div>
+          <button class="btn btn-p" onclick="addTlEvent()">&#10133; Add to timeline</button>
+        </div>
+      </details>
+      <div class="card"><div class="ct">Your year</div><div id="tl-list"></div></div>
+    </div>
+
+    <!-- PATHWAYS -->
+    <div class="page" id="p-pathways">
+      <div class="ph"><div class="pt">&#129517; Pathways &amp; Links</div><div class="ps">Explore your options. No decision needed yet &mdash; just look around.</div></div>
+      <div class="card">
+        <div class="ct">&#128279; Useful links</div>
+        <div class="pgrid">
+          <a href="https://www.gov.uk/apply-apprenticeship" target="_blank" class="pc"><div class="picon">&#128295;</div><div class="ptitle">Find an Apprenticeship</div><div class="pdesc">Search and apply for apprenticeships across England. New ones added all the time.</div></a>
+          <a href="https://www.kimberleyschool.co.uk/sixthform" target="_blank" class="pc"><div class="picon">&#127891;</div><div class="ptitle">Kimberley Sixth Form</div><div class="pdesc">Find out what courses are available and what you need to get in.</div></a>
+          <a href="https://www.ucas.com" target="_blank" class="pc"><div class="picon">&#127979;</div><div class="ptitle">UCAS</div><div class="pdesc">University applications. Good for exploring courses even years before you apply.</div></a>
+          <a href="https://nationalcareers.service.gov.uk" target="_blank" class="pc"><div class="picon">&#128506;</div><div class="ptitle">National Careers Service</div><div class="pdesc">Explore job profiles, qualifications and salary info for hundreds of careers.</div></a>
+          <a href="https://www.notgoingtouni.co.uk" target="_blank" class="pc"><div class="picon">&#128724;</div><div class="ptitle">Not Going to Uni</div><div class="pdesc">Apprenticeships, school leaver programmes and alternatives to university.</div></a>
+        </div>
+      </div>
+      <details>
+        <summary>&#127891; Understanding qualifications &mdash; what does it all mean?</summary>
+        <div class="det-body">
+          <p style="font-size:13px;color:var(--mut);margin-bottom:14px;line-height:1.6">Tap a level to find out what it includes and where it can take you.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">
+            <button onclick="showQual('entry')"  class="qual-btn" id="qb-entry">Entry Level</button>
+            <button onclick="showQual('l1')"     class="qual-btn" id="qb-l1">Level 1</button>
+            <button onclick="showQual('l2')"     class="qual-btn" id="qb-l2">Level 2 &#127919;</button>
+            <button onclick="showQual('l3')"     class="qual-btn" id="qb-l3">Level 3</button>
+            <button onclick="showQual('l45')"    class="qual-btn" id="qb-l45">Level 4 &amp; 5</button>
+            <button onclick="showQual('l6')"     class="qual-btn" id="qb-l6">Level 6 &mdash; Degree</button>
+            <button onclick="showQual('l7')"     class="qual-btn" id="qb-l7">Level 7+</button>
+          </div>
+          <div id="qual-detail" style="display:none;background:var(--sf2);border:1px solid var(--bd);border-radius:var(--rs);padding:15px;animation:fi .2s ease">
+            <div id="qual-detail-inner"></div>
+          </div>
+          <div style="margin-top:12px;background:rgba(26,86,196,.06);border-radius:var(--rs);padding:11px 13px;font-size:13px;color:var(--mut);line-height:1.6">
+            &#128161; <strong style="color:var(--navy)">The key thing:</strong> you don't have to go straight from GCSEs to A-levels to a degree. Every level is valid in its own right &mdash; and a stepping stone to the next if you want it to be.
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <!-- STATEMENT -->
+    <div class="page" id="p-statement">
+      <div class="ph"><div class="pt">&#9997;&#65039; My Statement</div><div class="ps">Turn your logged achievements into something an employer or college would actually want to read.</div></div>
+      <div class="card">
+        <div class="ct">&#128203; Generate a statement</div>
+        <div class="fr">
+          <div class="fg"><label>I'm writing this for...</label>
+            <select id="st-purpose">
+              <option value="apprenticeship">An apprenticeship application</option>
+              <option value="college">A college / sixth form application</option>
+              <option value="cv">A CV or job application</option>
+              <option value="ucas">A UCAS personal statement</option>
+              <option value="general">General &mdash; just to see how it sounds</option>
+            </select>
+          </div>
+          <div class="fg"><label>Focus on (optional)</label><input type="text" id="st-focus" placeholder="e.g. teamwork, caring roles"></div>
+        </div>
+        <div class="fg">
+          <label>Include in my statement</label>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px">
+            <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--txt);font-weight:500;cursor:pointer"><input type="checkbox" id="inc-ach" checked style="width:auto;accent-color:var(--blue)"> &#11088; Achievements</label>
+            <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--txt);font-weight:500;cursor:pointer"><input type="checkbox" id="inc-wins" checked style="width:auto;accent-color:var(--blue)"> &#127881; Wins &amp; hobbies</label>
+            <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--txt);font-weight:500;cursor:pointer"><input type="checkbox" id="inc-dofe" checked style="width:auto;accent-color:var(--blue)"> &#127956; Duke of Edinburgh</label>
+            <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--txt);font-weight:500;cursor:pointer"><input type="checkbox" id="inc-subj" style="width:auto;accent-color:var(--blue)"> &#128218; Subjects &amp; targets</label>
+          </div>
+        </div>
+        <button class="btn btn-p" onclick="genStatement()">&#10024; Generate my statement</button>
+      </div>
+      <div class="card">
+        <div class="sh"><div class="ct" style="margin-bottom:0">Your statement</div><button class="copy-btn" onclick="copyStmt()">&#128203; Copy</button></div>
+        <div id="stmt-out"><div class="empty"><div class="ei">&#9997;&#65039;</div>Your statement will appear here once you click Generate.</div></div>
+        <div style="margin-top:10px;font-size:12px;color:var(--dim)">This is a starting draft &mdash; read it, edit it, and make it sound like you before using it anywhere.</div>
+      </div>
+      <div class="card">
+        <div class="ct">&#128231; Share with your teacher</div>
+        <p style="font-size:13px;color:var(--mut);margin-bottom:12px;line-height:1.6">Download a summary of your achievements and statement to share with a teacher or careers adviser.</p>
+        <button class="btn btn-s" onclick="dlSummary()">&#128196; Download summary</button>
+      </div>
+    </div>
+
+    <!-- WELLBEING -->
+    <div class="page" id="p-wellbeing">
+      <div class="ph"><div class="pt">&#128149; Wellbeing</div><div class="ps">School can be a lot sometimes. These are here whenever you need them.</div></div>
+      <div class="mh-card">
+        <div class="mh-title">&#128149; Feeling overwhelmed? You're not alone.</div>
+        <p style="font-size:13px;color:var(--txt);line-height:1.7">Everyone has times when things feel too much. Reaching out is a sign of strength. The links below are trusted, free, and confidential.</p>
+        <div class="mh-links">
+          <a href="https://www.youngminds.org.uk" target="_blank" class="mh-link"><div class="mh-lname">&#129505; YoungMinds</div><div class="mh-ldesc">Mental health support for young people. Advice, crisis support and a helpline.</div></a>
+          <a href="https://www.childline.org.uk" target="_blank" class="mh-link"><div class="mh-lname">&#128222; Childline</div><div class="mh-ldesc">Free, confidential support. Call 0800 1111 or chat online, any time.</div></a>
+          <a href="https://www.kooth.com" target="_blank" class="mh-link"><div class="mh-lname">&#128172; Kooth</div><div class="mh-ldesc">Free NHS-commissioned online wellbeing for young people. No waiting list.</div></a>
+          <a href="https://www.mind.org.uk" target="_blank" class="mh-link"><div class="mh-lname">&#129504; Mind</div><div class="mh-ldesc">Information and advice about mental health and where to get help.</div></a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ct">&#127891; Talk to someone at school</div>
+        <p style="font-size:13px;color:var(--mut);line-height:1.7;margin-bottom:10px">Your form tutor or head of year is always a good first contact. You don't need to have it all figured out before you speak to someone.</p>
+        <p style="font-size:13px;color:var(--mut);line-height:1.7">If things ever feel urgent, tell a trusted adult straightaway or call Childline on <strong style="color:var(--navy)">0800 1111</strong>.</p>
+      </div>
+      <div class="card">
+        <div class="ct">&#127774; Small things that can help</div>
+        <div style="font-size:13px;color:var(--mut);line-height:2.1">
+          &#128149; Talk to someone you trust<br>&#128694; Get outside, even for 10 minutes<br>
+          &#128564; Aim for 8&ndash;9 hours sleep<br>&#128247; Take a break from your phone each day<br>
+          &#9997; Write it down &mdash; even just for yourself<br>&#127381; Celebrate small wins &mdash; that's what this app is for
+        </div>
+      </div>
+    </div>
+
+  </div><!-- #main -->
+</div><!-- #app -->
+<div id="toast"></div>
+<script>
+// ═══════════════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════════════
+var state = {
+  profile: {name:''},
+  achievements: [], moments: [], goals: '',
+  subjects: [], timeline: [],
+  dofe: {level:'', status:'planning', sections:{}, notes:''}
+};
+var _unsaved = false;
+var _lastSaved = null;
+var _saveTimer = null;
+
+// ═══════════════════════════════════════════════════════
+//  CAREER DATA
+// ═══════════════════════════════════════════════════════
+var CLUSTERS = {
+  trades:   {label:'Trades & Apprenticeships',   icon:'🔧', ideal:'English and Maths at grade 5 give you a strong advantage, and many employers ask for them', helpful:'A relevant vocational GCSE (Design Technology, Food Technology)', route:'Apprenticeship — Level 2 or Level 3', detail:'Most trades offer apprenticeships where you earn while you learn. The higher your grades, the more competitive your application.'},
+  creative: {label:'Creative & Performing Arts',  icon:'🎨', ideal:'English and Maths at grade 5 keep all options open. For degree routes, grade 6+ helps', helpful:'Art, Drama, Photography or Music GCSE. Build a portfolio or performance record as early as possible', route:'Portfolio + audition, or Art/Drama A-level', detail:'Specialist colleges and conservatoires use auditions and portfolios alongside grades. Starting to build evidence of your creative work now matters.'},
+  sports:   {label:'Sport & Physical Education',  icon:'⚽', ideal:'English and Maths at grade 5, PE GCSE — these open most sports-related pathways', helpful:'Science GCSE at grade 5 for sports science or physiotherapy routes', route:'Sports science degree, coaching qualifications, or apprenticeship', detail:'Professional sport is very competitive — strong qualifications alongside your sport keeps every door open.'},
+  teaching: {label:'Teaching & Education',         icon:'📚', ideal:'English and Maths at grade 6 — typically required for teacher training', helpful:'A strong GCSE in the subject you want to teach (grade 6+) for secondary teaching', route:'University degree + teacher training (PGCE)', detail:"Teaching is one of the most common and rewarding careers. You'll need a degree in a relevant subject, then a teaching qualification."},
+  care:     {label:'Social Care & Support Work',   icon:'🤝', ideal:'English and Maths at grade 5 or above; grade 6 for degree-level pathways', helpful:'Health & Social Care or Child Development GCSE', route:'University degree or Level 3 apprenticeship', detail:'Many care roles now offer degree apprenticeships — you earn and study at the same time. Volunteering experience is highly valued.'},
+  business: {label:'Business, Finance & Law',      icon:'💼', ideal:'English at grade 6 and Maths at grade 5 — higher grades open more doors', helpful:'Essay-based A-levels for law; Maths A-level for finance', route:'University degree or degree apprenticeship', detail:'Law, finance and business all have strong apprenticeship routes including degree level. For law, work experience and a strong personal statement matter enormously.'},
+  stem:     {label:'Engineering, Computing & Tech',icon:'⚙️', ideal:'Maths at grade 7 and Science at grade 6 — Maths is the most important qualification', helpful:'Computer Science GCSE for software roles; Art or Design for architecture', route:'University degree or higher/degree apprenticeship', detail:"Engineering and tech offer some of the best-paid apprenticeships — companies like Rolls-Royce, BT and Network Rail recruit at 18."},
+  medical:  {label:'Medicine, Science & Healthcare',icon:'🩺',ideal:'Maths and English at grade 6+, Science at grade 6+ — typically the minimum for healthcare degrees', helpful:'Biology and Chemistry A-levels — essential for medicine, dentistry and vet science', route:'University degree (highly competitive for medicine/vet)', detail:'Medicine, Dentistry and Vet Science are among the most competitive courses in the UK. Planning this in Year 10 is genuinely not too early.'},
+  public:   {label:'Public Service & Armed Forces', icon:'🛡️',ideal:'English, Maths and Science at grade 4+ — higher grades improve your chances significantly', helpful:'Languages GCSE is a real advantage for some roles; fitness matters as much as grades', route:'Direct entry, Level 3 qualification, or degree apprenticeship', detail:'Most uniformed services have minimum fitness and qualification requirements. Police now offer degree apprenticeships.'},
+  animals:  {label:'Animals & Countryside',         icon:'🐾',ideal:'English and Maths at grade 5, Science at grade 5', helpful:'Biology GCSE; hands-on animal experience from as early as possible', route:'Apprenticeship, vocational course or university', detail:'Practical experience with animals is as important as qualifications. Voluntary work on farms, at stables or with rescue organisations is genuinely valued.'},
+  unsure:   {label:"Not sure yet — that's fine",   icon:'🤷',ideal:'English and Maths at grade 4+ — this genuinely keeps every door open', helpful:'As many subjects as possible at grade 5 — a broad set of GCSEs gives you the most choices', route:"Don't worry — most people change their mind several times", detail:"The most useful thing right now is focus on English and Maths, keep your options broad, and say yes to experiences. The answers tend to come from doing things, not deciding in advance."}
+};
+var KW_MAP = {
+  'joiner':'trades','electrician':'trades','mechanic':'trades','plumber':'trades','builder':'trades','carpenter':'trades','welder':'trades','chef':'trades','hairdresser':'trades','beauty':'trades','baker':'trades','painter':'trades','decorator':'trades','plasterer':'trades','roofer':'trades',
+  'actor':'creative','photography':'creative','photographer':'creative','artist':'creative','art':'creative','design':'creative','fashion':'creative','drama':'creative','dancer':'creative','dance':'creative','musician':'creative','music':'creative','media':'creative','film':'creative','author':'creative','writer':'creative','illustrator':'creative','animator':'creative','journalist':'creative','presenter':'creative',
+  'sport':'sports','football':'sports','rugby':'sports','basketball':'sports','gymnastics':'sports','athlete':'sports','pe teacher':'sports','sports coach':'sports','coach':'sports','physiotherapy':'sports','physiotherapist':'sports','fitness':'sports','boxing':'sports','swimming':'sports','cricket':'sports','netball':'sports',
+  'teacher':'teaching','teaching':'teaching','primary teacher':'teaching','nursery':'teaching','ta':'teaching','teaching assistant':'teaching','lecturer':'teaching','tutor':'teaching','educator':'teaching',
+  'social worker':'care','childcare':'care','therapist':'care','counsellor':'care','psychologist':'care','youth worker':'care','care worker':'care','support worker':'care',
+  'law':'business','lawyer':'business','solicitor':'business','barrister':'business','accountant':'business','finance':'business','business':'business','banking':'business','economics':'business','economist':'business','entrepreneur':'business','own business':'business','marketing':'business','management':'business',
+  'engineer':'stem','engineering':'stem','software':'stem','computer':'stem','computing':'stem','ict':'stem','programmer':'stem','developer':'stem','architect':'stem','architecture':'stem','aerospace':'stem','robotics':'stem','data':'stem','ai':'stem','technician':'stem',
+  'doctor':'medical','medicine':'medical','vet':'medical','veterinary':'medical','dentist':'medical','dentistry':'medical','nurse':'medical','nursing':'medical','midwife':'medical','pharmacy':'medical','pharmacist':'medical','paramedic':'medical','forensics':'medical','forensic':'medical','scientist':'medical','biologist':'medical','chemist':'medical',
+  'police':'public','detective':'public','army':'public','navy':'public','raf':'public','air force':'public','firefighter':'public','fire':'public','ambulance':'public','prison':'public','armed forces':'public','military':'public','pilot':'public',
+  'vet nurse':'animals','animal care':'animals','zookeeper':'animals','zoo':'animals','horse':'animals','farming':'animals','farm':'animals','agriculture':'animals','conservation':'animals','ranger':'animals','wildlife':'animals',
+  'not sure':'unsure','unsure':'unsure','no idea':'unsure','dont know':'unsure','anything':'unsure','undecided':'unsure'
+};
+
+// ═══════════════════════════════════════════════════════
+//  DOFE DATA
+// ═══════════════════════════════════════════════════════
+var DOFE_SECS = {
+  bronze: [
+    {key:'vol', label:'Volunteering', icon:'🤝', desc:'Helping others or the community', dur:'3 months'},
+    {key:'phy', label:'Physical',     icon:'⚽', desc:'Sport, dance or fitness activity', dur:'3 months'},
+    {key:'ski', label:'Skill',        icon:'🎨', desc:'Developing a practical or creative skill', dur:'3 months'},
+    {key:'exp', label:'Expedition',   icon:'🏕️', desc:'A planned 2-day, 1-night expedition', dur:'Training + 2 days'}
+  ],
+  silver: [
+    {key:'vol', label:'Volunteering', icon:'🤝', desc:'Helping others or the community', dur:'6 months'},
+    {key:'phy', label:'Physical',     icon:'⚽', desc:'Sport, dance or fitness activity', dur:'6 months (or 3 if skill is 6)'},
+    {key:'ski', label:'Skill',        icon:'🎨', desc:'Developing a practical or creative skill', dur:'6 months (or 3 if physical is 6)'},
+    {key:'exp', label:'Expedition',   icon:'🏕️', desc:'A planned 3-day, 2-night expedition', dur:'Training + 3 days'}
+  ],
+  gold: [
+    {key:'vol', label:'Volunteering', icon:'🤝', desc:'Helping others or the community', dur:'12 months'},
+    {key:'phy', label:'Physical',     icon:'⚽', desc:'Sport, dance or fitness activity', dur:'6 months'},
+    {key:'ski', label:'Skill',        icon:'🎨', desc:'Developing a practical or creative skill', dur:'6 months'},
+    {key:'exp', label:'Expedition',   icon:'🏕️', desc:'A planned 4-day, 3-night expedition', dur:'Training + 4 days'},
+    {key:'res', label:'Residential',  icon:'🏠', desc:'A shared purposeful residential activity away from home', dur:'5 days and 4 nights'}
+  ]
+};
+var SEC_STATUS = {
+  'not-started': {label:'Not started',  col:'var(--dim)'},
+  'planning':    {label:'Planning',     col:'var(--amb)'},
+  'inprogress':  {label:'In progress',  col:'var(--blue)'},
+  'complete':    {label:'Complete ✓',   col:'var(--grn)'}
+};
+
+// ═══════════════════════════════════════════════════════
+//  QUALIFICATION DATA
+// ═══════════════════════════════════════════════════════
+var QUAL_DATA = {
+  entry:{title:'Entry Level',color:'var(--mut)',examples:'Entry Level certificates in English and Maths, Entry Level vocational awards',leads:'Level 1 qualifications, functional skills, supported employment',desc:'Entry 1, 2 and 3. Stepping-stone qualifications building core skills. A starting point, not a ceiling.'},
+  l1:   {title:'Level 1',color:'var(--amb)',examples:'Foundation GCSEs (grades 1–3), BTEC Introductory, NVQ Level 1, Functional Skills Level 1',leads:'Level 2 qualifications, some apprenticeships, vocational training',desc:'A foundation for practical and vocational routes. Often a stepping stone to Level 2.'},
+  l2:   {title:'Level 2 — where you are now',color:'var(--grn)',examples:'GCSEs grades 4–9, BTEC First / Level 2 Certificate, NVQ Level 2, Level 2 Apprenticeship',leads:'Sixth form, college, Level 3 apprenticeships, employment',desc:'The standard school-leaving qualification level. Grade 4+ in English and Maths is the baseline for almost every further route.'},
+  l3:   {title:'Level 3 — sixth form and college',color:'var(--blue)',examples:'A-levels, T-Levels, BTEC National (Extended Diploma), Access to HE, Level 3 Apprenticeship, International Baccalaureate',leads:'University, higher apprenticeships, professional training, skilled employment',desc:'The main gateway to university and higher-level apprenticeships. <strong>T-Levels</strong> are a newer two-year technical qualification equivalent to three A-levels — they include a major industry work placement.'},
+  l45:  {title:'Level 4 & 5 — higher education (below degree)',color:'#3b5a9a',examples:'HNC, HND, Foundation Degree, Higher Apprenticeship',leads:'Professional careers, degree top-up, degree apprenticeships',desc:'Often studied at college or through an employer. A well-regarded route into professional careers — sometimes with less cost than a full degree.'},
+  l6:   {title:'Level 6 — Degree',color:'var(--navy)',examples:"Bachelor's degrees (BA, BSc, BEng), Degree Apprenticeships",leads:'Professional careers, postgraduate study',desc:"The traditional university route — but also now available through degree apprenticeships, where an employer pays fees and you earn a salary while you study."},
+  l7:   {title:'Level 7 and above',color:'var(--navy)',examples:"Master's degrees, Postgraduate certificates, professional qualifications (solicitor, chartered accountant)",leads:'Senior professional roles, academic research',desc:'Typically reached after a degree, through further study or professional training.'}
+};
+var _activeQual = null;
+
+// ═══════════════════════════════════════════════════════
+//  WIN TAGS
+// ═══════════════════════════════════════════════════════
+var WIN_TAGS = [
+  {words:['dog','cat','pet','rabbit','hamster','fish','horse','animal','looking after'],tag:'caring for others',icon:'🐾'},
+  {words:['cadet','cadets','st john','scouts','guides'],tag:'commitment & service',icon:'🎖️'},
+  {words:['football','rugby','cricket','hockey','netball','basketball','swimming','running','gym','sport','team','match','training','race','tournament','athletics'],tag:'teamwork & fitness',icon:'⚽'},
+  {words:['cook','cooked','baking','baked','meal','recipe'],tag:'practical skills',icon:'🍳'},
+  {words:['read','book','finished reading','novel'],tag:'learning & focus',icon:'📚'},
+  {words:['personal best','pb','faster','further','beat my','new record'],tag:'personal challenge',icon:'🏆'},
+  {words:['helped','volunteered','volunteering','charity','food bank','litter'],tag:'community spirit',icon:'🤝'},
+  {words:['built','fixed','made','created','designed','repaired'],tag:'practical skills',icon:'🔧'},
+  {words:['first time','never done','tried','something new','new skill'],tag:'trying new things',icon:'✨'},
+  {words:['test','exam','score','mark','result','grade'],tag:'academic progress',icon:'📝'},
+  {words:['dofe','d of e','duke of edinburgh','expedition'],tag:'Duke of Edinburgh',icon:'🏕️'},
+  {words:['music','guitar','piano','drums','singing','band','concert'],tag:'creative talent',icon:'🎵'},
+  {words:['art','drawing','painting','sketch','design'],tag:'creativity',icon:'🎨'},
+  {words:['code','coding','program','app','website','game'],tag:'digital skills',icon:'💻'},
+  {words:['babysit','sibling','brother','sister','grandma','grandad','carer'],tag:'responsibility',icon:'💛'},
+  {words:['responsible','took charge','organised','planned','led','managed'],tag:'leadership',icon:'🌟'},
+  {words:['hobby','collection','model','lego','chess','photography'],tag:'hobbies & interests',icon:'🎯'}
+];
+
+var CAT = {sport:'Sport',arts:'Arts & Perf.',academic:'Academic',community:'Community',work:'Work',careers:'Careers Event',other:'Other'};
+var FEEL = {struggling:'Struggling','getting-there':'Getting there',confident:'Confident',excelling:'Excelling'};
+var FEELE = {struggling:'😟','getting-there':'🙂',confident:'😊',excelling:'🌟'};
+var FEELC = {struggling:'var(--red)','getting-there':'var(--amb)',confident:'var(--blue)',excelling:'var(--grn)'};
+var TL_TYPE = {exam:'Exam/Mock',holiday:'Holiday',careers:'Careers Event',application:'Application',personal:'Personal',other:'Other'};
+var TL_COL  = {exam:'var(--red)',holiday:'var(--grn)',careers:'var(--blue)',application:'var(--amb)',personal:'var(--navy)',other:'var(--mut)'};
+
+// ═══════════════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════════════
+window.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.chip').forEach(function(c) {
+    c.addEventListener('click', function() { c.classList.toggle('sel'); });
+  });
+  buildClusterBtns();
+  initMobNav();
+  initHomeScreenPrompt();
+  checkAutosave();
+});
+
+window.addEventListener('beforeunload', function(e) {
+  if (_unsaved) {
+    e.preventDefault();
+    e.returnValue = 'You have unsaved changes — download your data before leaving!';
+    return e.returnValue;
+  }
+});
+
+// ═══════════════════════════════════════════════════════
+//  WELCOME / LAUNCH
+// ═══════════════════════════════════════════════════════
+function startApp() {
+  var name = document.getElementById('w-name').value.trim();
+  if (!name) { toast('Please enter your name 😊'); return; }
+  state.profile = {name: name};
+  launch();
+}
+
+function launch() {
+  document.getElementById('welcome').style.display = 'none';
+  document.getElementById('app').style.display = 'flex';
+  var g = document.getElementById('goals-txt');
+  if (g) g.value = state.goals || '';
+  updateDash(); renderMoments(); renderAch(); renderSubj(); renderTimeline(); renderDofE();
+  updateSaveStatus();
+}
+
+// ═══════════════════════════════════════════════════════
+//  AUTOSAVE / RESUME BANNER
+// ═══════════════════════════════════════════════════════
+function checkAutosave() {
+  try {
+    var d = localStorage.getItem('lp_save');
+    if (!d) return;
+    var p = JSON.parse(d);
+    if (!p.profile || !p.profile.name) return;
+    window._as = p;
+    var b = document.createElement('div');
+    b.id = 'as-banner';
+    b.style.cssText = 'position:fixed;bottom:0;left:0;right:0;background:#0d2a6e;color:white;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;z-index:300;font-size:13px;flex-wrap:wrap;gap:8px;box-shadow:0 -2px 12px rgba(0,0,0,.3);';
+    b.innerHTML = '<span>&#128075; Welcome back, <strong>' + esc(p.profile.name) + '</strong> &mdash; you have a previous session.</span>'
+      + '<div style="display:flex;gap:8px">'
+      + '<button onclick="resumeSession()" style="background:white;color:#0d2a6e;border:none;border-radius:6px;padding:8px 16px;font-weight:700;cursor:pointer;font-size:13px;-webkit-appearance:none">Continue where I left off</button>'
+      + '<button onclick="dismissBanner()" style="background:rgba(255,255,255,.15);color:white;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:8px 14px;cursor:pointer;font-size:13px;-webkit-appearance:none">Start fresh</button>'
+      + '</div>';
+    document.body.appendChild(b);
+  } catch(e) {}
+}
+
+function resumeSession() {
+  try {
+    if (!window._as) { toast('Could not restore session.'); return; }
+    state = window._as;
+    if (!state.subjects) state.subjects = [];
+    if (!state.timeline) state.timeline = [];
+    if (!state.moments)  state.moments  = [];
+    if (!state.goals)    state.goals    = '';
+    if (!state.dofe)     state.dofe     = {level:'',status:'planning',sections:{},notes:''};
+    if (!state.profile)  state.profile  = {name:''};
+    _unsaved = false; _lastSaved = new Date();
+    dismissBanner();
+    launch();
+    toast('Welcome back, ' + state.profile.name + ' 👋');
+  } catch(e) { toast('Could not restore session.'); }
+}
+
+function dismissBanner() {
+  var b = document.getElementById('as-banner');
+  if (b) b.remove();
+}
+
+// ═══════════════════════════════════════════════════════
+//  SAVE STATUS (sidebar only — no obtrusive banner)
+// ═══════════════════════════════════════════════════════
+function updateSaveStatus() {
+  var el = document.getElementById('sb-ts');
+  if (!el) return;
+  if (_unsaved) {
+    el.textContent = '⚠️ Unsaved — tap Save below';
+    el.style.color = 'rgba(255,200,80,.9)';
+  } else if (_lastSaved) {
+    el.textContent = '✅ Saved ' + _lastSaved.toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'});
+    el.style.color = 'rgba(255,255,255,.4)';
+  } else {
+    el.textContent = '';
+  }
+}
+
+function scheduleSaveReminder() {
+  if (_saveTimer) clearTimeout(_saveTimer);
+  _saveTimer = setTimeout(function() {
+    if (_unsaved) toast('💾 Don\'t forget to save your data!');
+  }, 10 * 60 * 1000);
+}
+
+// ═══════════════════════════════════════════════════════
+//  NAV
+// ═══════════════════════════════════════════════════════
+function nav(id) {
+  document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
+  document.querySelectorAll('.nav-item,.mob-ni').forEach(function(n) { n.classList.remove('active'); });
+  document.getElementById('p-' + id).classList.add('active');
+  var sn = document.getElementById('n-' + id);
+  var mn = document.getElementById('mn-' + id);
+  if (sn) sn.classList.add('active');
+  if (mn) mn.classList.add('active');
+  if (id === 'dashboard')    updateDash();
+  if (id === 'achievements') renderAch();
+  if (id === 'moments')      renderMoments();
+  if (id === 'academic')     renderSubj();
+  if (id === 'timeline')     renderTimeline();
+  if (id === 'dofe')         renderDofE();
+}
+
+// ═══════════════════════════════════════════════════════
+//  MY WINS
+// ═══════════════════════════════════════════════════════
+function getWinTag(text) {
+  var lower = text.toLowerCase();
+  for (var i = 0; i < WIN_TAGS.length; i++) {
+    for (var j = 0; j < WIN_TAGS[i].words.length; j++) {
+      if (lower.indexOf(WIN_TAGS[i].words[j]) !== -1) return WIN_TAGS[i];
+    }
+  }
+  return null;
+}
+
+function addMoment() {
+  var text = document.getElementById('mom-txt').value.trim();
+  if (!text) { toast("What's your win? Type something!"); return; }
+  var tag = getWinTag(text);
+  state.moments.unshift({
+    id: Date.now(), text: text,
+    date: new Date().toLocaleDateString('en-GB', {day:'numeric', month:'short'}),
+    done: false, tag: tag ? tag.tag : null, tagIcon: tag ? tag.icon : null
+  });
+  document.getElementById('mom-txt').value = '';
+  renderMoments(); updateDash(); confetti();
+  toast(tag ? tag.icon + ' Shows: ' + tag.tag + ' — nice one!' : 'Win logged! 🎉');
+  autosave();
+}
+
+function toggleMoment(id) {
+  var m = state.moments.find(function(x) { return x.id === id; });
+  if (m) { m.done = !m.done; if (m.done) confetti(); renderMoments(); autosave(); }
+}
+
+function delMoment(id) {
+  state.moments = state.moments.filter(function(x) { return x.id !== id; });
+  renderMoments(); updateDash(); autosave();
+}
+
+function renderMoments() {
+  var list = document.getElementById('mom-list');
+  if (!state.moments.length) {
+    list.innerHTML = '<div class="empty"><div class="ei">🎉</div><div style="margin-bottom:10px">Log your first win — anything counts.</div>'
+      + '<div style="text-align:left;display:inline-block;font-size:13px;color:var(--dim);line-height:2.1">'
+      + '🐾 Looked after a pet<br>🏆 Beat a personal best<br>🎖️ Made it to every cadet / St John\'s session<br>'
+      + '⚽ Played for a team<br>🍳 Cooked a meal from scratch<br>📚 Finished a book<br>'
+      + '🔧 Fixed or built something<br>✨ Tried something new<br>🤝 Helped someone out<br>📝 Got a good mark in a test'
+      + '</div></div>';
+    return;
+  }
+  var streak = 0;
+  var today = new Date(); today.setHours(0,0,0,0);
+  var d = new Date(today);
+  for (var i = 0; i < 30; i++) {
+    var ds = d.toLocaleDateString('en-GB', {day:'numeric', month:'short'});
+    if (state.moments.some(function(m) { return m.date === ds; })) streak++;
+    else if (i > 0) break;
+    d.setDate(d.getDate() - 1);
+  }
+  var se = document.getElementById('mom-streak');
+  if (se) se.textContent = streak > 1 ? '🔥 ' + streak + ' day streak!' : '';
+  list.innerHTML = state.moments.slice(0, 50).map(function(m) {
+    var tagHtml = m.tag ? '<span style="font-size:11px;font-weight:600;color:var(--blue);background:rgba(26,86,196,.08);border:1px solid rgba(26,86,196,.15);border-radius:99px;padding:1px 8px;white-space:nowrap">' + (m.tagIcon ? m.tagIcon + ' ' : '') + esc(m.tag) + '</span>' : '';
+    return '<div class="mi' + (m.done ? ' done' : '') + '">'
+      + '<div class="mck' + (m.done ? ' chk' : '') + '" onclick="toggleMoment(' + m.id + ')">' + (m.done ? '✓' : '') + '</div>'
+      + '<div class="mt">' + esc(m.text) + tagHtml + '</div>'
+      + '<div class="md">' + esc(m.date) + '</div>'
+      + '<div class="mdel" onclick="delMoment(' + m.id + ')">&#215;</div>'
+      + '</div>';
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════════════
+//  GOALS
+// ═══════════════════════════════════════════════════════
+function saveGoals() {
+  state.goals = document.getElementById('goals-txt').value;
+  autosave();
+}
+
+// ═══════════════════════════════════════════════════════
+//  ACHIEVEMENTS
+// ═══════════════════════════════════════════════════════
+function addAch() {
+  var title = document.getElementById('a-title').value.trim();
+  if (!title) { toast('Please add a title'); return; }
+  var skills = [];
+  document.querySelectorAll('.chip.sel').forEach(function(c) { skills.push(c.dataset.s); });
+  state.achievements.push({
+    id: Date.now(), title: title,
+    cat:   document.getElementById('a-cat').value,
+    date:  document.getElementById('a-date').value.trim(),
+    desc:  document.getElementById('a-desc').value.trim(),
+    skills: skills, done: false
+  });
+  document.getElementById('a-title').value = '';
+  document.getElementById('a-date').value  = '';
+  document.getElementById('a-desc').value  = '';
+  document.querySelectorAll('.chip').forEach(function(c) { c.classList.remove('sel'); });
+  document.getElementById('ach-det').removeAttribute('open');
+  renderAch(); updateDash(); confetti(); toast('Achievement added! ⭐'); autosave();
+}
+
+function toggleAch(id) {
+  var a = state.achievements.find(function(x) { return x.id === id; });
+  if (a) { a.done = !a.done; if (a.done) confetti(); renderAch(); autosave(); }
+}
+
+function delAch(id) {
+  state.achievements = state.achievements.filter(function(x) { return x.id !== id; });
+  renderAch(); updateDash(); autosave();
+}
+
+function renderAch() {
+  var list   = document.getElementById('ach-list');
+  var filter = document.getElementById('a-filter').value;
+  var items  = state.achievements.filter(function(a) { return !filter || a.cat === filter; });
+  if (!items.length) {
+    list.innerHTML = '<div class="empty"><div class="ei">⭐</div>Nothing here yet — what\'s the first thing you\'re proud of?</div>';
+    return;
+  }
+  list.innerHTML = items.map(function(a) {
+    return '<div class="ai' + (a.done ? ' done' : '') + '">'
+      + '<div class="ck' + (a.done ? ' chk' : '') + '" onclick="toggleAch(' + a.id + ')">' + (a.done ? '✓' : '') + '</div>'
+      + '<div class="ab"><div class="at">' + esc(a.title) + '</div>'
+      + (a.desc ? '<div class="ad">' + esc(a.desc) + '</div>' : '')
+      + '<div class="am"><span class="tag t-' + a.cat + '">' + (CAT[a.cat] || a.cat) + '</span>'
+      + (a.date ? '<span>📅 ' + esc(a.date) + '</span>' : '')
+      + a.skills.map(function(s) { return '<span class="tag t-skill">' + s + '</span>'; }).join('')
+      + '</div></div>'
+      + '<span class="adel" onclick="delAch(' + a.id + ')">&#215;</span></div>';
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════════════
+//  DOFE
+// ═══════════════════════════════════════════════════════
+function saveDofE() {
+  var lvlEl = document.getElementById('dofe-level');
+  var stEl  = document.getElementById('dofe-status');
+  var ntEl  = document.getElementById('dofe-notes');
+  if (lvlEl) state.dofe.level  = lvlEl.value;
+  if (stEl)  state.dofe.status = stEl.value;
+  if (ntEl)  state.dofe.notes  = ntEl.value;
+  renderDofE();
+  autosave();
+}
+
+function renderDofE() {
+  var lvlEl = document.getElementById('dofe-level');
+  var stEl  = document.getElementById('dofe-status');
+  var ntEl  = document.getElementById('dofe-notes');
+  var level = (lvlEl && lvlEl.value) ? lvlEl.value : (state.dofe.level || '');
+  state.dofe.level = level;
+  if (stEl && state.dofe.status) stEl.value = state.dofe.status;
+  if (ntEl && state.dofe.notes)  ntEl.value = state.dofe.notes;
+
+  var container = document.getElementById('dofe-sections');
+  if (!container) return;
+
+  if (!level) {
+    container.innerHTML = '<div class="card"><div class="empty"><div class="ei">🏕️</div>Choose your award level above to see your progress tracker.</div></div>';
+    return;
+  }
+
+  var secs = DOFE_SECS[level] || [];
+  var done = secs.filter(function(s) { return state.dofe.sections[s.key] === 'complete'; }).length;
+  var pct  = Math.round((done / secs.length) * 100);
+  var lnames = {bronze:'Bronze 🥉', silver:'Silver 🥈', gold:'Gold 🥇'};
+
+  var html = '<div class="card">';
+  html += '<div class="ct">Progress — ' + (lnames[level] || level) + '</div>';
+  html += '<div class="pw"><div class="pl"><span>Sections complete</span><span>' + done + ' / ' + secs.length + '</span></div>';
+  html += '<div class="pb"><div class="pf" style="width:' + pct + '%;background:var(--grn)"></div></div></div>';
+  if (done === secs.length) {
+    html += '<div style="background:rgba(26,158,92,.1);border:1px solid rgba(26,158,92,.3);border-radius:var(--rs);padding:12px;font-size:14px;font-weight:600;color:var(--grn);text-align:center;margin-top:8px">🎉 All sections complete — well done! Log this in Achievements too.</div>';
+  }
+  html += '</div>';
+
+  secs.forEach(function(s) {
+    var secStatus = state.dofe.sections[s.key] || 'not-started';
+    var secDetail = state.dofe.sections[s.key + '_detail'] || '';
+    var sc = SEC_STATUS[secStatus] || SEC_STATUS['not-started'];
+    var opts = Object.keys(SEC_STATUS).map(function(v) {
+      return '<option value="' + v + '"' + (secStatus === v ? ' selected' : '') + '>' + SEC_STATUS[v].label + '</option>';
+    }).join('');
+
+    html += '<div class="card" style="border-left:4px solid ' + sc.col + ';margin-bottom:12px">';
+    html += '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">';
+    html += '<span style="font-size:22px">' + s.icon + '</span>';
+    html += '<div style="flex:1"><div style="font-weight:700;font-size:14px">' + s.label + '</div>';
+    html += '<div style="font-size:12px;color:var(--mut)">' + s.desc + '</div></div>';
+    html += '<span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;background:rgba(0,0,0,.05);color:' + sc.col + '">' + sc.label + '</span>';
+    html += '</div>';
+    html += '<div class="fr" style="margin-bottom:8px">';
+    html += '<div><label>Status</label><select data-key="' + s.key + '" class="dofe-sel" style="font-size:13px;padding:7px 10px;color:' + sc.col + '">' + opts + '</select></div>';
+    html += '<div><label>Duration required</label><div style="font-size:13px;padding:9px 0;color:var(--mut)">' + s.dur + '</div></div>';
+    html += '</div>';
+    html += '<div><label>What I did / am doing</label>';
+    html += '<textarea data-key="' + s.key + '" class="dofe-txt" placeholder="e.g. Playing for school hockey team, training twice a week..." style="min-height:64px;font-size:13px">' + esc(secDetail) + '</textarea></div>';
+    html += '</div>';
+  });
+
+  container.innerHTML = html;
+
+  container.querySelectorAll('.dofe-sel').forEach(function(sel) {
+    sel.addEventListener('change', function() {
+      state.dofe.sections[this.getAttribute('data-key')] = this.value;
+      autosave(); renderDofE();
+    });
+  });
+  container.querySelectorAll('.dofe-txt').forEach(function(ta) {
+    ta.addEventListener('input', function() {
+      state.dofe.sections[this.getAttribute('data-key') + '_detail'] = this.value;
+      autosave();
+    });
+  });
+}
+
+// ═══════════════════════════════════════════════════════
+//  SUBJECTS
+// ═══════════════════════════════════════════════════════
+function toggleCustom() {
+  document.getElementById('custom-wrap').style.display =
+    document.getElementById('sj-name').value === '__c' ? '' : 'none';
+}
+
+function addSubj() {
+  var sel  = document.getElementById('sj-name');
+  var name = sel.value === '__c' ? document.getElementById('sj-custom').value.trim() : sel.value;
+  if (!name || name === '— choose —') { toast('Please choose a subject'); return; }
+  if (state.subjects.find(function(s) { return s.name === name; })) { toast('Already listed'); return; }
+  state.subjects.push({id: Date.now(), name: name, feel: document.getElementById('sj-feel').value, target: document.getElementById('sj-target').value.trim()});
+  sel.value = ''; document.getElementById('sj-target').value = '';
+  document.getElementById('custom-wrap').style.display = 'none';
+  document.getElementById('subj-det').removeAttribute('open');
+  renderSubj(); updateDash(); toast('Subject added! 📚'); autosave();
+}
+
+function updSubj(id, field, val) {
+  var s = state.subjects.find(function(x) { return x.id === id; });
+  if (s) { s[field] = val; autosave(); }
+}
+
+function delSubj(id) {
+  state.subjects = state.subjects.filter(function(x) { return x.id !== id; });
+  renderSubj(); updateDash(); autosave();
+}
+
+function renderSubj() {
+  var list = document.getElementById('subj-list');
+  if (!state.subjects.length) {
+    list.innerHTML = '<div class="empty" style="padding:18px"><div class="ei">📚</div>No subjects yet — add one above.</div>';
+    return;
+  }
+  list.innerHTML = state.subjects.map(function(s) {
+    var opts = Object.keys(FEEL).map(function(v) {
+      return '<option value="' + v + '"' + (s.feel === v ? ' selected' : '') + '>' + FEELE[v] + ' ' + FEEL[v] + '</option>';
+    }).join('');
+    return '<div class="subj-row">'
+      + '<div style="font-size:14px;font-weight:500">' + esc(s.name) + '</div>'
+      + '<div><select onchange="updSubj(' + s.id + ',\'feel\',this.value)" style="font-size:12px;padding:5px 7px;color:' + FEELC[s.feel] + '">' + opts + '</select></div>'
+      + '<div style="display:flex;align-items:center;gap:5px"><span style="font-size:12px;color:var(--mut);white-space:nowrap">Target:</span>'
+      + '<input type="number" min="1" max="9" value="' + esc(s.target) + '" placeholder="1-9" style="width:58px;font-size:13px;padding:5px 7px" onchange="updSubj(' + s.id + ',\'target\',this.value)"></div>'
+      + '<div class="subj-del" onclick="delSubj(' + s.id + ')">&#215;</div></div>';
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════════════
+//  TIMELINE
+// ═══════════════════════════════════════════════════════
+function addTlEvent() {
+  var title = document.getElementById('tl-title').value.trim();
+  var date  = document.getElementById('tl-date').value;
+  if (!title) { toast('Please add a title'); return; }
+  if (!date)  { toast('Please add a date');  return; }
+  state.timeline.push({id:Date.now(), title:title, type:document.getElementById('tl-type').value, date:date, notes:document.getElementById('tl-notes').value.trim()});
+  document.getElementById('tl-title').value = '';
+  document.getElementById('tl-date').value  = '';
+  document.getElementById('tl-notes').value = '';
+  document.getElementById('tl-det').removeAttribute('open');
+  renderTimeline(); toast('Added to timeline! 📅'); autosave();
+}
+
+function delTlEvent(id) {
+  state.timeline = state.timeline.filter(function(x) { return x.id !== id; });
+  renderTimeline(); autosave();
+}
+
+function renderTimeline() {
+  var list = document.getElementById('tl-list');
+  if (!state.timeline.length) {
+    list.innerHTML = '<div class="empty"><div class="ei">🗓️</div>Add your mock exams, open days and key dates above.</div>';
+    return;
+  }
+  var today = new Date(); today.setHours(0,0,0,0);
+  var sorted = [].concat(state.timeline).sort(function(a,b) { return new Date(a.date) - new Date(b.date); });
+  list.innerHTML = '<div class="tl-wrap"><div class="tl-line"></div>'
+    + sorted.map(function(e) {
+        var d    = new Date(e.date);
+        var diff = Math.ceil((d - today) / 86400000);
+        var dc   = diff < 0 ? 'past' : diff === 0 ? 'now' : diff <= 14 ? 'soon' : '';
+        var ds   = d.toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short', year:'numeric'});
+        var dstr = diff < 0 ? 'Passed' : diff === 0 ? 'Today!' : diff === 1 ? 'Tomorrow' : diff + ' days away';
+        var col  = diff <= 7 ? 'var(--red)' : diff <= 21 ? 'var(--amb)' : 'var(--grn)';
+        return '<div class="tl-item"><div class="tl-dot ' + dc + '"></div>'
+          + '<div class="tl-con' + (diff === 0 ? ' now-i' : '') + '">'
+          + '<span class="tl-del" onclick="delTlEvent(' + e.id + ')">&#215;</span>'
+          + '<div class="tl-ttl">' + esc(e.title) + '</div>'
+          + '<div class="tl-meta" style="color:' + TL_COL[e.type] + '">' + TL_TYPE[e.type] + '</div>'
+          + '<div class="tl-meta">' + ds + ' &nbsp;&middot;&nbsp; <strong style="color:' + col + '">' + dstr + '</strong>' + (e.notes ? ' &nbsp;&middot;&nbsp; ' + esc(e.notes) : '') + '</div>'
+          + '</div></div>';
+      }).join('') + '</div>';
+}
+
+// ═══════════════════════════════════════════════════════
+//  DASHBOARD
+// ═══════════════════════════════════════════════════════
+function updateDash() {
+  var n = state.profile.name;
+  document.getElementById('d-greet').textContent = n ? 'Hey ' + n + ' 👋' : 'Welcome 👋';
+  var allSk   = new Set(state.achievements.flatMap(function(a) { return a.skills; }));
+  var today   = new Date(); today.setHours(0,0,0,0);
+  var upcoming = state.timeline.filter(function(e) { return Math.ceil((new Date(e.date) - today) / 86400000) >= 0; }).length;
+  var done = 0;
+  if (state.profile.name)           done++;
+  if (state.achievements.length >= 3 || state.moments.length >= 5) done++;
+  if (state.subjects.length >= 3)   done++;
+  if (state.timeline.length >= 1)   done++;
+  document.getElementById('s-ach').textContent  = state.achievements.length;
+  document.getElementById('s-sk').textContent   = allSk.size;
+  document.getElementById('s-dl').textContent   = upcoming;
+  document.getElementById('s-pct').textContent  = Math.round((done / 4) * 100) + '%';
+  document.getElementById('d-bars').innerHTML = [
+    {l:'Profile set up',      v: state.profile.name ? 100 : 0,                    c:'var(--navy)'},
+    {l:'Achievements logged', v: Math.min(100, state.achievements.length * 20),    c:'var(--blue)'},
+    {l:'Subjects added',      v: Math.min(100, state.subjects.length * 25),        c:'var(--amb)'},
+    {l:'Skills recorded',     v: Math.min(100, allSk.size * 12),                   c:'var(--grn)'}
+  ].map(function(b) {
+    return '<div class="pw"><div class="pl"><span>' + b.l + '</span><span>' + b.v + '%</span></div>'
+      + '<div class="pb"><div class="pf" style="width:' + b.v + '%;background:' + b.c + '"></div></div></div>';
+  }).join('');
+  var next = state.timeline
+    .filter(function(e) { return Math.ceil((new Date(e.date) - today) / 86400000) >= 0; })
+    .sort(function(a,b) { return new Date(a.date) - new Date(b.date); })[0];
+  var card = document.getElementById('d-dl-card');
+  if (next) {
+    card.style.display = '';
+    var diff  = Math.ceil((new Date(next.date) - today) / 86400000);
+    var dstr  = diff === 0 ? 'Today!' : diff === 1 ? 'Tomorrow' : diff + ' days away';
+    var col   = diff <= 7 ? 'var(--red)' : diff <= 21 ? 'var(--amb)' : 'var(--grn)';
+    document.getElementById('d-dl').innerHTML =
+      '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">'
+      + '<span style="font-size:24px">⏰</span>'
+      + '<div style="flex:1"><div style="font-weight:700;font-size:15px">' + esc(next.title) + '</div>'
+      + '<div style="font-size:13px;color:var(--mut)">' + new Date(next.date).toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long'}) + '</div></div>'
+      + '<span style="background:rgba(26,86,196,.1);color:' + col + ';padding:5px 14px;font-size:13px;border-radius:99px;font-weight:700;white-space:nowrap">' + dstr + '</span></div>';
+  } else { card.style.display = 'none'; }
+}
+
+// ═══════════════════════════════════════════════════════
+//  CAREER EXPLORER
+// ═══════════════════════════════════════════════════════
+function buildClusterBtns() {
+  var el = document.getElementById('cluster-btns');
+  if (!el) return;
+  var ids = ['trades','creative','sports','teaching','care','business','stem','medical','public','animals','unsure'];
+  el.innerHTML = ids.map(function(id) {
+    var l = CLUSTERS[id].label.split('&')[0].split('—')[0].trim();
+    return '<span onclick="showCareerResult(\'' + id + '\')" style="cursor:pointer;display:inline-block;margin:3px 3px 0 0;padding:5px 11px;background:var(--sf2);border:1px solid var(--bd);border-radius:99px;font-size:12px;color:var(--mut);transition:all .15s" onmouseover="this.style.borderColor=\'var(--blue)\';this.style.color=\'var(--blue)\'" onmouseout="this.style.borderColor=\'var(--bd)\';this.style.color=\'var(--mut)\'">' + CLUSTERS[id].icon + ' ' + l + '</span>';
+  }).join('');
+}
+
+function lookupCareer() {
+  var raw = document.getElementById('career-input').value.trim().toLowerCase();
+  if (!raw) { toast('Type something first!'); return; }
+  var cluster = KW_MAP[raw] || null;
+  if (!cluster) {
+    var keys = Object.keys(KW_MAP);
+    for (var i = 0; i < keys.length; i++) {
+      if (raw.indexOf(keys[i]) !== -1 || keys[i].indexOf(raw) !== -1) { cluster = KW_MAP[keys[i]]; break; }
+    }
+  }
+  showCareerResult(cluster || 'unsure');
+}
+
+function showCareerResult(cid) {
+  var c  = CLUSTERS[cid];
+  var el = document.getElementById('career-result');
+  el.innerHTML =
+    '<div class="cr-head"><div class="cr-icon">' + c.icon + '</div><div class="cr-title">' + c.label + '</div></div>'
+    + '<div class="cr-row"><div class="cr-lbl">Ideal grades</div><div class="cr-val">' + c.ideal + '</div></div>'
+    + '<div class="cr-row"><div class="cr-lbl">Also helpful</div><div class="cr-val">' + c.helpful + '</div></div>'
+    + '<div class="cr-row"><div class="cr-lbl">Typical route</div><div class="cr-val"><strong>' + c.route + '</strong></div></div>'
+    + '<div class="cr-det">' + c.detail + '</div>';
+  el.className = 'cr show';
+}
+
+// ═══════════════════════════════════════════════════════
+//  QUALIFICATIONS
+// ═══════════════════════════════════════════════════════
+function showQual(key) {
+  if (_activeQual === key) {
+    document.getElementById('qual-detail').style.display = 'none';
+    document.querySelectorAll('.qual-btn').forEach(function(b) { b.classList.remove('active'); });
+    _activeQual = null; return;
+  }
+  _activeQual = key;
+  var q = QUAL_DATA[key]; if (!q) return;
+  document.querySelectorAll('.qual-btn').forEach(function(b) { b.classList.remove('active'); });
+  var btn = document.getElementById('qb-' + key); if (btn) btn.classList.add('active');
+  document.getElementById('qual-detail-inner').innerHTML =
+    '<div style="font-weight:800;font-size:16px;color:' + q.color + ';margin-bottom:10px">' + q.title + '</div>'
+    + '<div style="margin-bottom:8px"><span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--mut)">Examples</span><div style="font-size:13px;color:var(--txt);margin-top:3px;line-height:1.6">' + q.examples + '</div></div>'
+    + '<div style="margin-bottom:8px"><span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--mut)">Leads to</span><div style="font-size:13px;color:var(--txt);margin-top:3px;line-height:1.6">' + q.leads + '</div></div>'
+    + '<div style="font-size:13px;color:var(--mut);line-height:1.6;border-top:1px solid var(--bd);padding-top:10px;margin-top:4px">' + q.desc + '</div>';
+  document.getElementById('qual-detail').style.display = 'block';
+}
+
+// ═══════════════════════════════════════════════════════
+//  STATEMENT
+// ═══════════════════════════════════════════════════════
+function genStatement() {
+  var incAch  = document.getElementById('inc-ach').checked;
+  var incWins = document.getElementById('inc-wins').checked;
+  var incDofe = document.getElementById('inc-dofe').checked;
+  var incSubj = document.getElementById('inc-subj').checked;
+  var hasContent = (incAch && state.achievements.length) || (incWins && state.moments.length)
+    || (incDofe && state.dofe && state.dofe.level) || (incSubj && state.subjects.length);
+  if (!hasContent) { toast('Tick at least one section that has content ⭐'); return; }
+
+  var purpose = document.getElementById('st-purpose').value;
+  var focus   = document.getElementById('st-focus').value.trim();
+  var pmap = {apprenticeship:'an apprenticeship', college:'a college or sixth form place', cv:'employment', ucas:'a university course', general:'future opportunities'};
+
+  var skills = [], cats = [], achPhrases = [];
+  if (incAch && state.achievements.length) {
+    skills     = [...new Set(state.achievements.flatMap(function(a) { return a.skills; }))];
+    cats       = [...new Set(state.achievements.map(function(a) { return a.cat; }))];
+    achPhrases = state.achievements.slice(0,4).map(function(a) {
+      return a.title + (a.date ? ' (' + a.date + ')' : '') + (a.skills.length ? ' — showing ' + a.skills.slice(0,2).join(' and ') : '');
+    });
+  }
+
+  var hobbyLines = [];
+  if (incWins && state.moments.length) {
+    var tagsSeen = {};
+    state.moments.filter(function(m) { return m.tag && !m.done; }).slice(0,20).forEach(function(m) {
+      if (!tagsSeen[m.tag]) { tagsSeen[m.tag] = true; hobbyLines.push(m.text + ' (' + m.tag + ')'); }
+    });
+    hobbyLines = hobbyLines.slice(0,3);
+  }
+
+  var dofeLines = [];
+  if (incDofe && state.dofe && state.dofe.level) {
+    var lv   = state.dofe.level;
+    var secs = DOFE_SECS[lv] || [];
+    var dn   = secs.filter(function(s) { return state.dofe.sections[s.key] === 'complete'; });
+    var ip   = secs.filter(function(s) { return state.dofe.sections[s.key] === 'inprogress'; });
+    var ln   = {bronze:'Bronze', silver:'Silver', gold:'Gold'};
+    if (dn.length === secs.length) {
+      dofeLines.push('I have completed my ' + ln[lv] + ' Duke of Edinburgh Award, covering ' + dn.map(function(s) { return s.label; }).join(', '));
+    } else if (dn.length > 0 || ip.length > 0) {
+      var parts = [];
+      if (dn.length) parts.push('completed ' + dn.map(function(s) { return s.label; }).join(' and '));
+      if (ip.length) parts.push('currently working on ' + ip.map(function(s) { return s.label; }).join(' and '));
+      dofeLines.push('I am working towards my ' + ln[lv] + ' Duke of Edinburgh Award, having ' + parts.join(', '));
+    } else {
+      dofeLines.push('I have begun working towards my ' + ln[lv] + ' Duke of Edinburgh Award');
+    }
+    dofeLines = dofeLines.slice(0,1);
+  }
+
+  var subjLines = [];
+  if (incSubj && state.subjects.length) {
+    var tgt = state.subjects.filter(function(s) { return s.target; });
+    if (tgt.length) subjLines.push('I am targeting grade ' + tgt[0].target + ' or above in ' + tgt[0].name + (tgt.length > 1 ? ' and working towards strong grades across ' + tgt.length + ' subjects' : ''));
+  }
+
+  var ctx = 'Through my activities at school and beyond, ';
+  if (cats.includes('sport') && cats.includes('community')) ctx = 'Both inside and outside school — from sport to community involvement — ';
+  else if (cats.includes('sport'))     ctx = 'Through my involvement in sport, ';
+  else if (cats.includes('community')) ctx = 'Through my community involvement, ';
+  else if (cats.includes('work'))      ctx = 'Through my work experience, ';
+  else if (cats.includes('careers'))   ctx = 'Through attending careers events and exploring my options, ';
+  else if (cats.includes('arts'))      ctx = 'Through my creative pursuits, ';
+  else if (hobbyLines.length && !achPhrases.length) ctx = 'Outside of school as well as in the classroom, ';
+
+  var parts = [];
+  if (achPhrases.length) {
+    var skStr = skills.length >= 2 ? skills.slice(0,-1).join(', ') + ' and ' + skills[skills.length-1] : skills[0] || 'a range of transferable skills';
+    var achStr = achPhrases.length === 1 ? achPhrases[0] : achPhrases.slice(0,-1).join('; ') + '; and ' + achPhrases[achPhrases.length-1];
+    parts.push(ctx + 'I have built a genuine set of skills and experiences. My activities have included: ' + achStr + '. These have helped me develop ' + skStr + '.');
+  }
+  if (dofeLines.length) parts.push(dofeLines[0] + '.');
+  if (hobbyLines.length) {
+    var hStr = hobbyLines.length === 1 ? hobbyLines[0] : hobbyLines.slice(0,-1).join(', ') + ' and ' + hobbyLines[hobbyLines.length-1];
+    parts.push((achPhrases.length ? 'Outside of school I have also: ' : ctx + 'I have built a range of experiences, including: ') + hStr + '.');
+  }
+  if (subjLines.length) parts.push(subjLines[0] + '.');
+  if (focus) parts.push('I am particularly keen to bring my ' + focus + ' to this opportunity.');
+  parts.push('I am motivated, ready to work hard, and committed to making the most of every opportunity that comes my way.');
+
+  document.getElementById('stmt-out').textContent = parts.join(' ');
+  toast('Statement generated! ✨ Make it your own.');
+}
+
+function copyStmt() {
+  var t = document.getElementById('stmt-out').textContent;
+  if (!t || t.includes('will appear here')) { toast('Generate a statement first!'); return; }
+  navigator.clipboard.writeText(t).then(function() { toast('Copied! 📋'); });
+}
+
+// ═══════════════════════════════════════════════════════
+//  DOWNLOAD SUMMARY
+// ═══════════════════════════════════════════════════════
+function dlSummary() {
+  var name  = state.profile.name || 'Student';
+  var stmt  = document.getElementById('stmt-out').textContent;
+  var hasS  = stmt && !stmt.includes('will appear here');
+  var allSk = [...new Set(state.achievements.flatMap(function(a) { return a.skills; }))];
+  var today = new Date().toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'});
+  var srows = state.subjects.map(function(s) {
+    return '<tr><td>' + esc(s.name) + '</td><td>' + (FEELE[s.feel]||'') + ' ' + (FEEL[s.feel]||s.feel) + '</td><td>' + (s.target||'—') + '</td></tr>';
+  }).join('');
+  var html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><style>'
+    + 'body{font-family:Arial,sans-serif;max-width:700px;margin:40px auto;color:#222;line-height:1.6;padding:20px}'
+    + 'h1{font-size:22px;color:#0d2a6e;margin-bottom:2px}.sub{color:#666;font-size:13px;margin-bottom:24px}'
+    + 'h2{font-size:14px;border-bottom:2px solid #1a56c4;padding-bottom:4px;margin-top:26px;color:#1a56c4}'
+    + '.ach{border:1px solid #dde;border-radius:8px;padding:11px 15px;margin-bottom:9px}'
+    + '.at{font-weight:700;font-size:14px}.am{font-size:11px;color:#888;margin-top:3px}.ad{font-size:13px;margin-top:5px;color:#444}'
+    + '.tag{display:inline-block;background:#eef0ff;color:#1a56c4;padding:2px 9px;border-radius:99px;font-size:11px;margin:2px;font-weight:600}'
+    + '.stmt{background:#f5f7ff;border-left:4px solid #1a56c4;padding:13px 17px;border-radius:0 8px 8px 0;font-style:italic}'
+    + 'table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:7px 10px;border:1px solid #dde;text-align:left}th{background:#f0f4fa}'
+    + '.footer{font-size:11px;color:#aaa;margin-top:36px;text-align:center}'
+    + '</style></head><body>'
+    + '<h1>' + esc(name) + '</h1><div class="sub">Year 10 &amp; 11 &middot; Launchpad &mdash; The Kimberley School &middot; ' + today + '</div>'
+    + (hasS ? '<h2>Personal Statement Draft</h2><div class="stmt">' + esc(stmt) + '</div>' : '')
+    + '<h2>Achievements &amp; Experiences</h2>'
+    + (state.achievements.length ? state.achievements.map(function(a) {
+        return '<div class="ach"><div class="at">' + esc(a.title) + '</div>'
+          + '<div class="am">' + (CAT[a.cat]||a.cat) + (a.date ? ' &middot; ' + esc(a.date) : '') + '</div>'
+          + (a.desc ? '<div class="ad">' + esc(a.desc) + '</div>' : '')
+          + (a.skills.length ? '<div style="margin-top:7px">' + a.skills.map(function(s) { return '<span class="tag">' + s + '</span>'; }).join('') + '</div>' : '')
+          + '</div>';
+      }).join('') : '<p style="color:#888">No achievements logged yet.</p>')
+    + (state.subjects.length ? '<h2>Subjects &amp; Targets</h2><table><tr><th>Subject</th><th>Feeling</th><th>Target</th></tr>' + srows + '</table>' : '')
+    + (allSk.length ? '<h2>Skills Demonstrated</h2><div>' + allSk.map(function(s) { return '<span class="tag">' + s + '</span>'; }).join('') + '</div>' : '')
+    + '<div class="footer">Launchpad &middot; The Kimberley School &middot; ' + today + '</div></body></html>';
+  var blob = new Blob([html], {type:'text/html'});
+  var url  = URL.createObjectURL(blob);
+  var a    = document.createElement('a');
+  a.href = url; a.download = 'Launchpad-' + name + '.html'; a.click(); URL.revokeObjectURL(url);
+  toast('Summary downloaded! 📄');
+}
+
+// ═══════════════════════════════════════════════════════
+//  SAVE / LOAD
+// ═══════════════════════════════════════════════════════
+function saveFile() {
+  var blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
+  var url  = URL.createObjectURL(blob);
+  var a    = document.createElement('a');
+  a.href = url; a.download = 'Launchpad-' + (state.profile.name || 'data') + '.json'; a.click(); URL.revokeObjectURL(url);
+  _unsaved = false; _lastSaved = new Date();
+  if (_saveTimer) { clearTimeout(_saveTimer); _saveTimer = null; }
+  updateSaveStatus();
+  toast('Saved! Keep that file somewhere safe 💾');
+}
+
+function loadFile(input, isWelcome) {
+  var file = input.files[0]; if (!file) return;
+  var r = new FileReader();
+  r.onload = function(e) {
+    try {
+      state = JSON.parse(e.target.result);
+      if (!state.subjects)  state.subjects  = [];
+      if (!state.timeline)  state.timeline  = [];
+      if (!state.moments)   state.moments   = [];
+      if (!state.goals)     state.goals     = '';
+      if (!state.dofe)      state.dofe      = {level:'',status:'planning',sections:{},notes:''};
+      if (!state.profile)   state.profile   = {name:''};
+      _unsaved = false; _lastSaved = new Date();
+      if (isWelcome) launch();
+      else {
+        updateDash(); renderMoments(); renderAch(); renderSubj(); renderTimeline(); renderDofE();
+        var g = document.getElementById('goals-txt'); if (g) g.value = state.goals;
+        updateSaveStatus(); nav('dashboard');
+      }
+      toast('Welcome back, ' + (state.profile.name || 'there') + ' 👋');
+    } catch(err) { toast('Could not read that file.'); }
+  };
+  r.readAsText(file);
+}
+
+function autosave() {
+  _unsaved = true;
+  try { localStorage.setItem('lp_save', JSON.stringify(state)); } catch(e) {}
+  updateSaveStatus();
+  scheduleSaveReminder();
+}
+
+function scheduleSaveReminder() {
+  if (_saveTimer) clearTimeout(_saveTimer);
+  _saveTimer = setTimeout(function() {
+    if (_unsaved) toast('💾 Don\'t forget to save your data!');
+  }, 10 * 60 * 1000);
+}
+
+// ═══════════════════════════════════════════════════════
+//  CONFETTI
+// ═══════════════════════════════════════════════════════
+function confetti() {
+  var colors = ['#1a56c4','#0d2a6e','#1a9e5c','#d4820a','#5b9cf6','#fff'];
+  for (var i = 0; i < 18; i++) {
+    var el = document.createElement('div');
+    el.className = 'confetti-piece';
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.background = colors[Math.floor(Math.random() * colors.length)];
+    el.style.animationDelay = (Math.random() * 0.5) + 's';
+    el.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
+    document.body.appendChild(el);
+    setTimeout((function(x) { return function() { x.remove(); }; })(el), 1800);
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+//  MOBILE NAV SCROLL HINT
+// ═══════════════════════════════════════════════════════
+function initMobNav() {
+  var inner = document.getElementById('mob-inner');
+  var fade  = document.getElementById('mob-fade');
+  var chev  = document.getElementById('mob-chev');
+  if (!inner || !fade || !chev) return;
+  function updateHint() {
+    var atEnd = inner.scrollLeft + inner.clientWidth >= inner.scrollWidth - 8;
+    fade.style.opacity = atEnd ? '0' : '1';
+    chev.style.opacity = atEnd ? '0' : '1';
+  }
+  inner.addEventListener('scroll', updateHint, {passive:true});
+  updateHint();
+  var hinted = false;
+  try { hinted = !!localStorage.getItem('lp_nav_hinted'); } catch(e) {}
+  if (!hinted) {
+    setTimeout(function() {
+      inner.scrollTo({left:44, behavior:'smooth'});
+      setTimeout(function() {
+        inner.scrollTo({left:0, behavior:'smooth'});
+        try { localStorage.setItem('lp_nav_hinted', '1'); } catch(e) {}
+      }, 650);
+    }, 1000);
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+//  ADD TO HOME SCREEN PROMPT
+// ═══════════════════════════════════════════════════════
+function initHomeScreenPrompt() {
+  try { if (localStorage.getItem('lp_hs_shown')) return; } catch(e) {}
+  if (window.matchMedia('(display-mode: standalone)').matches) return;
+  var isIos     = /iphone|ipad|ipod/.test(navigator.userAgent.toLowerCase());
+  var isAndroid = /android/.test(navigator.userAgent.toLowerCase());
+  if (!isIos && !isAndroid) return;
+  setTimeout(function() {
+    var p = document.createElement('div');
+    p.id = 'hs-prompt';
+    p.style.cssText = 'position:fixed;bottom:70px;left:12px;right:12px;background:var(--navy);color:white;border-radius:12px;padding:14px 16px;z-index:400;box-shadow:0 4px 24px rgba(0,0,0,.4);animation:fi .3s ease';
+    var msg = isIos
+      ? 'Tap <strong>Share &#8679;</strong> then <strong>Add to Home Screen</strong>'
+      : 'Tap <strong>&#8942;</strong> then <strong>Add to Home Screen</strong>';
+    p.innerHTML = '<div style="font-size:13px;line-height:1.6;margin-bottom:10px">&#128241; <strong>Quick access tip:</strong> Add Launchpad to your home screen for one-tap access. ' + msg + '</div>'
+      + '<div style="display:flex;gap:8px">'
+      + '<button onclick="dismissHsPrompt()" style="flex:1;background:white;color:var(--navy);border:none;border-radius:6px;padding:8px;font-weight:700;font-size:13px;cursor:pointer">Got it</button>'
+      + '<button onclick="dismissHsPrompt()" style="background:rgba(255,255,255,.15);color:white;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:8px 14px;font-size:13px;cursor:pointer">Not now</button>'
+      + '</div>';
+    document.body.appendChild(p);
+  }, 3000);
+}
+
+function dismissHsPrompt() {
+  var p = document.getElementById('hs-prompt'); if (p) p.remove();
+  try { localStorage.setItem('lp_hs_shown', '1'); } catch(e) {}
+}
+
+// ═══════════════════════════════════════════════════════
+//  UTILS
+// ═══════════════════════════════════════════════════════
+function toast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(function() { t.classList.remove('show'); }, 2800);
+}
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+</script>
+</body>
+</html>
